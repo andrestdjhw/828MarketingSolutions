@@ -2,6 +2,9 @@ import Navbar from "./scripts/Navbar"
 import Footer from "./scripts/Footer"
 import ContactForm from "./scripts/ContactForm"
 import Chatbot828 from "./scripts/Chatbot828"
+import LanguageSwitcher from "./scripts/LanguageSwitcher"
+import { initMotion } from "./scripts/motion"
+import CookieConsent from "./scripts/CookieConsent"
 import React from "react"
 import ReactDOM from "react-dom/client"
 
@@ -13,6 +16,8 @@ import ReactDOM from "react-dom/client"
      - Footer (every page, via #render-footer-here)
      - ContactForm (instance per .render-contact-form element)
      - Chatbot828 (every page, auto-mounts as FAB into #render-chatbot-here)
+     - LanguageSwitcher (every page, floating EN/ES pill, #render-lang-switcher-here)
+     - CookieConsent (every page, until a choice is made, #render-cookie-consent-here)
    ═══════════════════════════════════════════════════════════════════════════ */
 
 // ─── Navbar mount ───────────────────────────────────────────────────────────
@@ -45,3 +50,20 @@ if (chatbotEl) {
   const root = ReactDOM.createRoot(chatbotEl)
   root.render(<Chatbot828 />)
 }
+
+// ─── LanguageSwitcher mount ─────────────────────────────────────────────────
+const langSwitcherEl = document.querySelector("#render-lang-switcher-here")
+if (langSwitcherEl) {
+  const root = ReactDOM.createRoot(langSwitcherEl)
+  root.render(<LanguageSwitcher />)
+}
+
+// ─── CookieConsent mount ────────────────────────────────────────────────────
+const cookieConsentEl = document.querySelector("#render-cookie-consent-here")
+if (cookieConsentEl) {
+  const root = ReactDOM.createRoot(cookieConsentEl)
+  root.render(<CookieConsent />)
+}
+
+// ─── Scroll reveal + counters on the PHP templates ([data-reveal]) ──────────
+initMotion()

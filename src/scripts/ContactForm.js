@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react"
+import { t, tx, localizeUrl } from "../i18n"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    828 CONTACT FORM v4.2 - Custom React form → HubSpot Forms API
@@ -117,20 +118,61 @@ function getHubspotCookie() {
 }
 
 // ─── Meta (Facebook) Pixel — Lead conversion event ───────────────────────
-// The pixel base code (installed site-wide via WP Code) only fires PageView.
-// Without this call Meta sees the traffic but never learns which visits
-// turned into a lead, so campaign optimization has nothing to optimize on.
+// The pixel base code comes ONLY from the "Meta for WordPress" plugin
+// (Oct 2026: the old WP Code snippet was removed — two base codes were part
+// of the double-Lead problem). The plugin only fires PageView; this call is
+// what tells Meta which visits turned into a lead.
+//
+// Browser + server (Conversions API): the plugin's OpenBridge mirrors every
+// fbq event to the server with the SAME event_id, so Meta deduplicates the
+// pair into one Lead. We set the eventID ourselves so it is unique per
+// submission and visible when debugging in "Test events".
+//
+// Advanced matching: functions.php exposes the plugin's pixel ID as
+// window.META_PIXEL_ID. Re-running `init` with the lead's data attaches it
+// to this event (browser hashes it; OpenBridge forwards it to the server).
 //
 // `fbq` is defined by the base code. We check for it every time instead of
 // assuming: the script is third-party and can be blocked by an ad blocker,
 // a consent tool, or a network failure. A missing pixel must never break a
 // real form submission — the lead is worth more than the analytics event.
-function trackMetaLead() {
+function createMetaEventId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `lead_${crypto.randomUUID()}`
+  }
+  return `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`
+}
+
+// Meta's normalization rules: lowercase, no surrounding spaces; phone as
+// digits with country code (US default for 10-digit numbers); city without
+// spaces or punctuation.
+function buildMetaUserData(form) {
+  const digits = form.phone.replace(/\D/g, "")
+  const userData = {
+    em: form.email.trim().toLowerCase(),
+    ph: digits.length === 10 ? `1${digits}` : digits,
+    fn: form.firstname.trim().toLowerCase(),
+    ln: form.lastname.trim().toLowerCase(),
+    ct: form.city.trim().toLowerCase().replace(/[^a-z]/g, ""),
+  }
+  // Drop empties so we never overwrite good matching data with "".
+  return Object.fromEntries(Object.entries(userData).filter(([, v]) => v))
+}
+
+function trackMetaLead(form) {
   if (typeof window === "undefined") return
   if (typeof window.fbq !== "function") return
 
   try {
-    window.fbq("track", "Lead")
+    if (window.META_PIXEL_ID) {
+      window.fbq("init", window.META_PIXEL_ID, buildMetaUserData(form))
+    }
+    window.fbq(
+      "track",
+      "Lead",
+      { content_name: "Contact Form" },
+      { eventID: createMetaEventId() }
+    )
   } catch {
     // Swallow: analytics must never surface as an error to the visitor.
   }
@@ -190,6 +232,8 @@ async function getRecaptchaToken(action = "contact_form_submit") {
 }
 
 // ─── Field option lists (values must match HubSpot exactly - Manuel-confirmed) ──
+// These English strings are what gets SENT to HubSpot. On /es/ pages only the
+// visible label is translated (t(opt) at render time) — never the value.
 const SERVICE_INTERESTS = [
   "Industry Report",
   "Website Development & SEO",
@@ -279,32 +323,32 @@ function ContactForm() {
   // ─── Validation ───────────────────────────────────────────────────
   const validate = () => {
     const e = {}
-    if (!form.firstname.trim())  e.firstname = "First name is required"
-    if (!form.lastname.trim())   e.lastname  = "Last name is required"
-    if (!form.company.trim())    e.company   = "Company name is required"
+    if (!form.firstname.trim())  e.firstname = t("First name is required")
+    if (!form.lastname.trim())   e.lastname  = t("Last name is required")
+    if (!form.company.trim())    e.company   = t("Company name is required")
 
-    if (!form.phone.trim())             e.phone = "Phone is required"
-    else if (!validatePhone(form.phone)) e.phone = "Enter a valid phone number"
+    if (!form.phone.trim())             e.phone = t("Phone is required")
+    else if (!validatePhone(form.phone)) e.phone = t("Enter a valid phone number")
 
-    if (!form.email.trim())             e.email = "Email is required"
-    else if (!validateEmail(form.email)) e.email = "Enter a valid email address"
+    if (!form.email.trim())             e.email = t("Email is required")
+    else if (!validateEmail(form.email)) e.email = t("Enter a valid email address")
 
-    if (!validateUrl(form.website))     e.website = "Enter a valid URL"
+    if (!validateUrl(form.website))     e.website = t("Enter a valid URL")
 
-    if (!form.service_interest)          e.service_interest = "Select a service interest"
-    if (!form.city.trim())               e.city  = "City is required"
+    if (!form.service_interest)          e.service_interest = t("Select a service interest")
+    if (!form.city.trim())               e.city  = t("City is required")
 
     if (!form.biggest_growth_challenge.length) {
-      e.biggest_growth_challenge = "Select at least one"
+      e.biggest_growth_challenge = t("Select at least one")
     } else if (
       form.biggest_growth_challenge.includes("Other") &&
       !form.growth_challenge__other.trim()
     ) {
-      e.growth_challenge__other = "Tell us what your challenge is"
+      e.growth_challenge__other = t("Tell us what your challenge is")
     }
 
-    if (!form.message.trim()) e.message = "Message is required"
-    if (!form.consent)        e.consent = "Please acknowledge our Terms and Privacy Policy"
+    if (!form.message.trim()) e.message = t("Message is required")
+    if (!form.consent)        e.consent = t("Please acknowledge our Terms and Privacy Policy")
 
     return e
   }
@@ -443,13 +487,15 @@ function ContactForm() {
       // Fire the Meta conversion only after HubSpot confirms the lead was
       // accepted. Firing it before the response (or on validation failure)
       // would inflate the conversion count and skew campaign optimization.
-      trackMetaLead()
+      // Runs once per submission: handleSubmit bails while submitting, and
+      // the success state below unmounts the form.
+      trackMetaLead(form)
 
       setStatus("success")
     } catch (err) {
       console.error("[ContactForm] Submit error:", err)
       setStatus("error")
-      setErrorMsg(err.message || "Something went wrong. Please try again or email us directly.")
+      setErrorMsg(err.message || t("Something went wrong. Please try again or email us directly."))
     }
   }
 
@@ -463,10 +509,10 @@ function ContactForm() {
           </svg>
         </div>
         <h3 className="font-display font-bold text-xl lg:text-2xl text-[var(--color-midnight-logic)] mb-2">
-          We received your message.
+          {t("We received your message.")}
         </h3>
         <p className="text-sm text-[var(--color-metric-steel)] leading-relaxed max-w-md">
-          One of us will reach out within one business day to walk you through what the market is actually seeing about your business - and what to do about it.
+          {t("One of us will reach out within one business day to walk you through what the market is actually seeing about your business - and what to do about it.")}
         </p>
       </div>
     )
@@ -482,7 +528,7 @@ function ContactForm() {
       className="bg-white rounded-md p-5 lg:p-6 shadow-[0_12px_32px_-8px_rgba(26,28,41,0.15),0_4px_8px_-4px_rgba(26,28,41,0.06)]"
     >
       <p className="text-[13px] text-[var(--color-metric-steel)] leading-snug mb-5">
-        Thanks for reaching out. We'll review your message and get back to you within 1 business day. <span className="text-[var(--color-midnight-logic)] font-medium">- The 828 Marketing Solutions Team</span>
+        {t("Thanks for reaching out. We'll review your message and get back to you within 1 business day.")} <span className="text-[var(--color-midnight-logic)] font-medium">{t("- The 828 Marketing Solutions Team")}</span>
       </p>
 
       {/* Honeypot - invisible to humans, bots fill it */}
@@ -502,7 +548,7 @@ function ContactForm() {
       {/* Grid: 2 cols for short fields, full row for long ones */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-3">
 
-        <Field label="First Name" required error={errors.firstname}>
+        <Field label={t("First Name")} required error={errors.firstname}>
           <input
             type="text"
             value={form.firstname}
@@ -513,7 +559,7 @@ function ContactForm() {
           />
         </Field>
 
-        <Field label="Last Name" required error={errors.lastname}>
+        <Field label={t("Last Name")} required error={errors.lastname}>
           <input
             type="text"
             value={form.lastname}
@@ -524,7 +570,7 @@ function ContactForm() {
           />
         </Field>
 
-        <Field label="Company Name" required error={errors.company}>
+        <Field label={t("Company Name")} required error={errors.company}>
           <input
             type="text"
             value={form.company}
@@ -535,7 +581,7 @@ function ContactForm() {
           />
         </Field>
 
-        <Field label="Phone" required error={errors.phone}>
+        <Field label={t("Phone")} required error={errors.phone}>
           <input
             type="tel"
             value={form.phone}
@@ -547,41 +593,41 @@ function ContactForm() {
           />
         </Field>
 
-        <Field label="Email" required error={errors.email}>
+        <Field label={t("Email")} required error={errors.email}>
           <input
             type="email"
             value={form.email}
             onChange={(e) => update("email", e.target.value)}
             className={inputClass}
-            placeholder="you@business.com"
+            placeholder={t("you@business.com")}
             disabled={isSubmitting}
             autoComplete="email"
           />
         </Field>
 
-        <Field label="Website URL" error={errors.website}>
+        <Field label={t("Website URL")} error={errors.website}>
           <input
             type="text"
             value={form.website}
             onChange={(e) => update("website", e.target.value)}
             className={inputClass}
-            placeholder="yourbusiness.com"
+            placeholder={t("yourbusiness.com")}
             disabled={isSubmitting}
             autoComplete="url"
           />
         </Field>
 
-        <Field label="Service Interest" required error={errors.service_interest}>
+        <Field label={t("Service Interest")} required error={errors.service_interest}>
           <SelectInput
             value={form.service_interest}
             onChange={(v) => update("service_interest", v)}
             options={SERVICE_INTERESTS}
             disabled={isSubmitting}
-            placeholder="Select…"
+            placeholder={t("Select…")}
           />
         </Field>
 
-        <Field label="City" required error={errors.city}>
+        <Field label={t("City")} required error={errors.city}>
           <input
             type="text"
             value={form.city}
@@ -596,10 +642,10 @@ function ContactForm() {
       {/* Growth Challenge - full width */}
       <div className="mt-4">
         <label className="block text-[10px] font-body font-medium uppercase tracking-[0.12em] text-[var(--color-midnight-logic)]/75 mb-0.5">
-          What's your biggest growth challenge right now?
+          {t("What's your biggest growth challenge right now?")}
           <span className="text-[var(--color-growth-signal)] ml-1">*</span>
         </label>
-        <p className="text-[10px] text-[var(--color-metric-steel)] italic mb-2">Select all that apply.</p>
+        <p className="text-[10px] text-[var(--color-metric-steel)] italic mb-2">{t("Select all that apply.")}</p>
 
         <div className="grid grid-cols-1 gap-1.5">
           {GROWTH_CHALLENGES.map((opt) => {
@@ -642,7 +688,7 @@ function ContactForm() {
                   )}
                 </span>
                 <span className="text-[13px] font-medium text-[var(--color-midnight-logic)] leading-snug">
-                  {opt}
+                  {t(opt)}
                 </span>
               </label>
             )
@@ -660,7 +706,7 @@ function ContactForm() {
               onChange={(e) => update("growth_challenge__other", e.target.value)}
               disabled={isSubmitting}
               rows={2}
-              placeholder="Describe your biggest growth challenge in your own words…"
+              placeholder={t("Describe your biggest growth challenge in your own words…")}
               className={`${inputClass} resize-none`}
               maxLength={500}
             />
@@ -676,13 +722,13 @@ function ContactForm() {
 
       {/* Message textarea */}
       <div className="mt-4">
-        <Field label="Message" required error={errors.message}>
+        <Field label={t("Message")} required error={errors.message}>
           <textarea
             value={form.message}
             onChange={(e) => update("message", e.target.value)}
             disabled={isSubmitting}
             rows={3}
-            placeholder="Tell us what you're working on. We'll get back within one business day."
+            placeholder={t("Tell us what you're working on. We'll get back within one business day.")}
             className={`${inputClass} resize-none`}
             maxLength={2000}
           />
@@ -701,14 +747,18 @@ function ContactForm() {
             style={{ accentColor: "var(--color-growth-signal)" }}
           />
           <span className="text-[11px] text-[var(--color-metric-steel)] leading-snug">
-            I agree to 828 Marketing Solutions'{" "}
-            <a href="/terms-conditions" target="_blank" rel="noopener noreferrer" className="text-[var(--color-midnight-logic)] font-medium underline hover:text-[var(--color-growth-signal)] transition-colors">
-              Terms &amp; Conditions
-            </a>{" "}
-            and{" "}
-            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-[var(--color-midnight-logic)] font-medium underline hover:text-[var(--color-growth-signal)] transition-colors">
-              Privacy Policy
-            </a>.
+            {tx("I agree to 828 Marketing Solutions' {terms} and {privacy}.", {
+              terms: (
+                <a href={localizeUrl("/terms-conditions")} target="_blank" rel="noopener noreferrer" className="text-[var(--color-midnight-logic)] font-medium underline hover:text-[var(--color-growth-signal)] transition-colors">
+                  {t("Terms & Conditions")}
+                </a>
+              ),
+              privacy: (
+                <a href={localizeUrl("/privacy-policy")} target="_blank" rel="noopener noreferrer" className="text-[var(--color-midnight-logic)] font-medium underline hover:text-[var(--color-growth-signal)] transition-colors">
+                  {t("Privacy Policy")}
+                </a>
+              ),
+            })}
           </span>
         </label>
         {errors.consent && (
@@ -728,42 +778,45 @@ function ContactForm() {
         {/* Google reCAPTCHA disclaimer - REQUIRED by Google ToS when hiding the badge.
             See: https://developers.google.com/recaptcha/docs/faq#id-like-to-hide-the-recaptcha-badge */}
         <p className="text-[10px] text-[var(--color-metric-steel)]/65 leading-snug max-w-xs">
-          Protected by reCAPTCHA. Google's{" "}
-          <a
-            href="https://policies.google.com/privacy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-[var(--color-growth-signal)] transition-colors"
-          >
-            Privacy Policy
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://policies.google.com/terms"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline hover:text-[var(--color-growth-signal)] transition-colors"
-          >
-            Terms of Service
-          </a>{" "}
-          apply.
+          {tx("Protected by reCAPTCHA. Google's {privacy} and {terms} apply.", {
+            privacy: (
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[var(--color-growth-signal)] transition-colors"
+              >
+                {t("Privacy Policy")}
+              </a>
+            ),
+            terms: (
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[var(--color-growth-signal)] transition-colors"
+              >
+                {t("Terms of Service")}
+              </a>
+            ),
+          })}
         </p>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group inline-flex items-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-6 py-3 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 min-w-[180px] justify-center"
+          className="cta-primary group inline-flex items-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-6 py-3 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 disabled:opacity-55 disabled:cursor-not-allowed transition-all duration-200 min-w-[180px] justify-center"
         >
           {isSubmitting ? (
             <>
               <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M21 12a9 9 0 1 1-6.219-8.56" strokeLinecap="round" />
               </svg>
-              Sending…
+              {t("Sending…")}
             </>
           ) : (
             <>
-              Submit
+              {t("Submit")}
               <svg className="w-4 h-4 transform transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
@@ -785,9 +838,9 @@ function SelectInput({ value, onChange, options, disabled, placeholder }) {
         disabled={disabled}
         className={`${inputClass} pr-9 cursor-pointer appearance-none bg-no-repeat`}
       >
-        <option value="" disabled>{placeholder || "Select…"}</option>
+        <option value="" disabled>{placeholder || t("Select…")}</option>
         {options.map((opt) => (
-          <option key={opt} value={opt}>{opt}</option>
+          <option key={opt} value={opt}>{t(opt)}</option>
         ))}
       </select>
       {/* Custom dropdown arrow */}

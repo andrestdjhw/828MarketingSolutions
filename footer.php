@@ -24,6 +24,16 @@
 <div id="render-chatbot-here"></div>
 <!-- end chatbot mount point -->
 
+<!-- LanguageSwitcher React mount point. Fixed EN/ES pill, bottom-left
+     (the chatbot owns bottom-right). -->
+<div id="render-lang-switcher-here"></div>
+<!-- end language switcher mount point -->
+
+<!-- CookieConsent React mount point. Banner shown until the visitor
+     accepts or rejects; reopened from the footer "Privacy choices" link. -->
+<div id="render-cookie-consent-here"></div>
+<!-- end cookie consent mount point -->
+
 <?php wp_footer(); ?>
 </body>
 </html>

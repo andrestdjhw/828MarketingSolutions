@@ -48,38 +48,38 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
       </svg>
     <?php endif; ?>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+    <div class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
         <!-- LEFT: text -->
         <div class="lg:col-span-7">
           <!-- Breadcrumb -->
           <nav class="flex items-center gap-2 text-xs font-medium text-white/60 mb-5" aria-label="Breadcrumb">
-            <a href="/" class="hover:text-white transition-colors">Home</a>
+            <a href="<?php echo esc_url(eight28_url('/')); ?>" class="hover:text-white transition-colors"><?php esc_html_e('Home', 'eight28'); ?></a>
             <span class="text-white/30">/</span>
-            <a href="/services" class="hover:text-white transition-colors">Services</a>
+            <a href="<?php echo esc_url(eight28_url('/services')); ?>" class="hover:text-white transition-colors"><?php esc_html_e('Services', 'eight28'); ?></a>
             <span class="text-white/30">/</span>
-            <span class="text-white">Website Development &amp; SEO</span>
+            <span class="text-white"><?php esc_html_e('Website Development & SEO', 'eight28'); ?></span>
           </nav>
 
           <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A3CB37] mb-4">
-            Service
+            <?php esc_html_e('Service', 'eight28'); ?>
           </span>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-6">
-            Website Development <span class="italic font-light text-white/85">&amp; SEO</span>
+            <?php esc_html_e('Website Development', 'eight28'); ?> <span class="italic font-light text-white/85"><?php esc_html_e('& SEO', 'eight28'); ?></span>
           </h1>
           <p class="text-base sm:text-lg text-white/85 leading-relaxed mb-4 max-w-2xl font-medium">
-            We design and develop high-performing websites optimized for users and search engines, turning traffic into qualified leads.
+            <?php esc_html_e('We design and develop high-performing websites optimized for users and search engines, turning traffic into qualified leads.', 'eight28'); ?>
           </p>
           <p class="text-base text-white/70 leading-relaxed max-w-2xl">
-            Through clean structure, strategic content, and technical SEO, your website becomes a measurable growth engine, not just a digital brochure.
+            <?php esc_html_e('Through clean structure, strategic content, and technical SEO, your website becomes a measurable growth engine, not just a digital brochure.', 'eight28'); ?>
           </p>
         </div>
 
         <!-- RIGHT: image -->
         <div class="lg:col-span-5">
           <div class="relative rounded-2xl overflow-hidden shadow-2xl">
-            <img src="<?php echo esc_url($service_image_url); ?>" alt="Website Development &amp; SEO" class="w-full h-auto object-cover aspect-[4/3]" />
+            <img src="<?php echo esc_url($service_image_url); ?>" alt="<?php esc_attr_e('Website Development & SEO', 'eight28'); ?>" class="w-full h-auto object-cover aspect-[4/3]" />
             <div class="absolute left-0 top-8 bottom-8 w-1 bg-[#A3CB37]"></div>
           </div>
         </div>
@@ -93,13 +93,13 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
   <section class="relative bg-[#F8F9FB] py-20 lg:py-24 overflow-hidden">
     <div class="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(9,61,98,0.05) 0%, rgba(9,61,98,0) 70%);" aria-hidden="true"></div>
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-14 max-w-2xl mx-auto">
         <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#093D62] mb-3">
-          The Value You Gain
+          <?php esc_html_e('The Value You Gain', 'eight28'); ?>
         </span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1C29] tracking-tight leading-[1.1]">
-          What you get when we <span class="italic font-light">work together.</span>
+          <?php esc_html_e('What you get when we', 'eight28'); ?> <span class="italic font-light"><?php esc_html_e('work together.', 'eight28'); ?></span>
         </h2>
       </div>
 
@@ -111,9 +111,9 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
           <div class="w-12 h-12 rounded-lg bg-[#F8F9FB] text-[#093D62] flex items-center justify-center mb-5 group-hover:bg-[#093D62] group-hover:text-white transition-colors duration-200">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug">High-Performance Website</h3>
+          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug"><?php esc_html_e('High-Performance Website', 'eight28'); ?></h3>
           <p class="text-sm text-[#1A1C29]/65 leading-relaxed">
-            Your site loads fast, looks polished on every device, and guides visitors toward action through intuitive structure, clear messaging, and conversion-focused design.
+            <?php esc_html_e('Your site loads fast, looks polished on every device, and guides visitors toward action through intuitive structure, clear messaging, and conversion-focused design.', 'eight28'); ?>
           </p>
         </div>
         <!-- Card 02 -->
@@ -123,9 +123,9 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
           <div class="w-12 h-12 rounded-lg bg-[#F8F9FB] text-[#093D62] flex items-center justify-center mb-5 group-hover:bg-[#093D62] group-hover:text-white transition-colors duration-200">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug">Improved Search Visibility</h3>
+          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug"><?php esc_html_e('Improved Search Visibility', 'eight28'); ?></h3>
           <p class="text-sm text-[#1A1C29]/65 leading-relaxed">
-            Technical SEO, optimized content, and proper site architecture help you rank for the keywords that matter, bringing in qualified organic traffic over time.
+            <?php esc_html_e('Technical SEO, optimized content, and proper site architecture help you rank for the keywords that matter, bringing in qualified organic traffic over time.', 'eight28'); ?>
           </p>
         </div>
         <!-- Card 03 -->
@@ -135,9 +135,9 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
           <div class="w-12 h-12 rounded-lg bg-[#F8F9FB] text-[#093D62] flex items-center justify-center mb-5 group-hover:bg-[#093D62] group-hover:text-white transition-colors duration-200">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </div>
-          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug">Better Lead Conversion</h3>
+          <h3 class="text-xl font-bold text-[#1A1C29] mb-3 leading-snug"><?php esc_html_e('Better Lead Conversion', 'eight28'); ?></h3>
           <p class="text-sm text-[#1A1C29]/65 leading-relaxed">
-            Strategic calls-to-action, lead capture forms, and conversion-focused flows turn passive visitors into engaged prospects ready to become customers.
+            <?php esc_html_e('Strategic calls-to-action, lead capture forms, and conversion-focused flows turn passive visitors into engaged prospects ready to become customers.', 'eight28'); ?>
           </p>
         </div>
       </div>
@@ -148,16 +148,16 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
        TESTIMONIALS SECTION — Trustindex plugin
        ═══════════════════════════════════════════════════════════════════════ -->
   <section class="bg-white py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 max-w-2xl mx-auto">
         <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#093D62] mb-3">
-          Client Stories
+          <?php esc_html_e('Client Stories', 'eight28'); ?>
         </span>
         <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1C29] tracking-tight leading-[1.1] mb-4">
-          What our clients <span class="italic font-light">say.</span>
+          <?php esc_html_e('What our clients', 'eight28'); ?> <span class="italic font-light"><?php esc_html_e('say.', 'eight28'); ?></span>
         </h2>
         <p class="text-base text-[#1A1C29]/65 leading-relaxed">
-          Real companies. Real growth. Real results from strategic execution.
+          <?php esc_html_e('Real companies. Real growth. Real results from strategic execution.', 'eight28'); ?>
         </p>
       </div>
 
@@ -167,7 +167,7 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
 
       <div class="text-center">
         <a href="https://g.page/r/CdX0fV3UvjN9EBM/review" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 bg-[#1A1C29] text-white px-7 py-3.5 rounded-full font-semibold text-sm hover:bg-[#093D62] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-          Leave a Review
+          <?php esc_html_e('Leave a Review', 'eight28'); ?>
           <svg class="w-4 h-4 transform transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
@@ -181,41 +181,41 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
        WHY US SECTION
        ═══════════════════════════════════════════════════════════════════════ -->
   <section class="bg-[#F8F9FB] py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
 
         <!-- LEFT: 4 reasons -->
         <div class="lg:col-span-7 order-2 lg:order-1">
           <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#093D62] mb-3">
-            Why Us
+            <?php esc_html_e('Why Us', 'eight28'); ?>
           </span>
           <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1C29] tracking-tight leading-[1.1] mb-10">
-            Why 828 <span class="italic font-light">Marketing Solutions?</span>
+            <?php esc_html_e('Why 828', 'eight28'); ?> <span class="italic font-light"><?php esc_html_e('Marketing Solutions?', 'eight28'); ?></span>
           </h2>
 
           <div class="space-y-7">
             <div class="relative pl-6 border-l-2 border-[#093D62]/20 hover:border-[#A3CB37] transition-colors duration-200 group">
-              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug">Strategy Before Tactics</h3>
+              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug"><?php esc_html_e('Strategy Before Tactics', 'eight28'); ?></h3>
               <p class="text-base text-[#1A1C29]/65 leading-relaxed">
-                We don't run campaigns without direction. Every action supports your business objectives.
+                <?php esc_html_e('We don\'t run campaigns without direction. Every action supports your business objectives.', 'eight28'); ?>
               </p>
             </div>
             <div class="relative pl-6 border-l-2 border-[#093D62]/20 hover:border-[#A3CB37] transition-colors duration-200 group">
-              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug">Bilingual &amp; Cross-Cultural Expertise</h3>
+              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug"><?php esc_html_e('Bilingual & Cross-Cultural Expertise', 'eight28'); ?></h3>
               <p class="text-base text-[#1A1C29]/65 leading-relaxed">
-                We operate fluently in English and Spanish, helping brands connect authentically across markets.
+                <?php esc_html_e('We operate fluently in English and Spanish, helping brands connect authentically across markets.', 'eight28'); ?>
               </p>
             </div>
             <div class="relative pl-6 border-l-2 border-[#093D62]/20 hover:border-[#A3CB37] transition-colors duration-200 group">
-              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug">100% Customized Solutions</h3>
+              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug"><?php esc_html_e('100% Customized Solutions', 'eight28'); ?></h3>
               <p class="text-base text-[#1A1C29]/65 leading-relaxed">
-                Every strategy is built specifically for your business — no templates, no generic playbooks.
+                <?php esc_html_e('Every strategy is built specifically for your business — no templates, no generic playbooks.', 'eight28'); ?>
               </p>
             </div>
             <div class="relative pl-6 border-l-2 border-[#093D62]/20 hover:border-[#A3CB37] transition-colors duration-200 group">
-              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug">Fully Aligned with Your Brand</h3>
+              <h3 class="text-xl font-bold text-[#1A1C29] mb-2 leading-snug"><?php esc_html_e('Fully Aligned with Your Brand', 'eight28'); ?></h3>
               <p class="text-base text-[#1A1C29]/65 leading-relaxed">
-                We integrate into your vision, values, and goals so your brand communicates with clarity and consistency.
+                <?php esc_html_e('We integrate into your vision, values, and goals so your brand communicates with clarity and consistency.', 'eight28'); ?>
               </p>
             </div>
           </div>
@@ -224,7 +224,7 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
         <!-- RIGHT: image -->
         <div class="lg:col-span-5 order-1 lg:order-2">
           <div class="relative rounded-2xl overflow-hidden shadow-xl">
-            <img src="<?php echo esc_url($why_us_image_url); ?>" alt="828 Marketing Solutions approach" class="w-full h-auto object-cover aspect-[4/5]" />
+            <img src="<?php echo esc_url($why_us_image_url); ?>" alt="<?php esc_attr_e('828 Marketing Solutions approach', 'eight28'); ?>" class="w-full h-auto object-cover aspect-[4/5]" />
             <div class="absolute right-0 top-8 bottom-8 w-1 bg-[#093D62]"></div>
           </div>
         </div>
@@ -253,13 +253,13 @@ $why_us_image_url  = 'https://via.placeholder.com/800x1000/1A1C29/ffffff?text=Wh
 
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#A3CB37] mb-4">
-        Ready to Grow with Strategy?
+        <?php esc_html_e('Ready to Grow with Strategy?', 'eight28'); ?>
       </span>
       <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] mb-8">
-        Let's build something <span class="italic font-light text-white/80">that scales.</span>
+        <?php esc_html_e('Let\'s build something', 'eight28'); ?> <span class="italic font-light text-white/80"><?php esc_html_e('that scales.', 'eight28'); ?></span>
       </h2>
-      <a href="/contact-us" class="group inline-flex items-center gap-2 bg-white text-[#1A1C29] px-8 py-4 rounded-full font-semibold text-base hover:bg-[#A3CB37] hover:text-[#1A1C29] transition-all duration-200">
-        Schedule a Consultation
+      <a href="<?php echo esc_url(eight28_url('/contact-us')); ?>" class="group inline-flex items-center gap-2 bg-white text-[#1A1C29] px-8 py-4 rounded-full font-semibold text-base hover:bg-[#A3CB37] hover:text-[#1A1C29] transition-all duration-200">
+        <?php esc_html_e('Schedule a Consultation', 'eight28'); ?>
         <svg class="w-5 h-5 transform transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="12 5 19 12 12 19" />

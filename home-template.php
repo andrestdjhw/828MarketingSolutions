@@ -40,14 +40,15 @@ $industries   = eight28_get_industries();
   <section class="relative bg-[var(--color-midnight-logic)] text-white overflow-hidden flex items-center min-h-[calc(100vh-96px)]">
 
     <?php if (!empty($hero_bg_url)): ?>
-      <img src="<?php echo esc_url($hero_bg_url); ?>" alt="" class="absolute inset-0 w-full h-full object-cover object-center" aria-hidden="true" />
+      <img src="<?php echo esc_url($hero_bg_url); ?>" alt="" class="hero-bg absolute inset-0 w-full h-full object-cover object-center" aria-hidden="true" />
       <div class="absolute inset-0 bg-[var(--color-midnight-logic)]/40"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-[var(--color-midnight-logic)]/75 via-[var(--color-midnight-logic)]/30 to-transparent"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
     <?php else: ?>
       <div class="circuit-overlay" aria-hidden="true"></div>
     <?php endif; ?>
 
-    <div class="relative w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 lg:py-10">
+    <div class="relative w-full max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 lg:items-stretch">
 
         <!-- LEFT -->
@@ -55,35 +56,35 @@ $industries   = eight28_get_industries();
 
           <!-- TOP: eyebrow + headline + accent line + copy -->
           <div>
-            <p class="eyebrow eyebrow-lime mb-5">828 Marketing Solutions</p>
+            <p class="eyebrow eyebrow-lime mb-5" data-reveal>828 Marketing Solutions</p>
 
-            <h1 class="font-display font-bold text-[2rem] sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem] leading-[1.05] tracking-tight mb-6">
-              <span class="text-[var(--color-growth-signal)]">You built something real.</span><br />
-              <span class="text-white/85">Why doesn't the market see it yet?</span>
+            <h1 class="font-display font-bold text-[2rem] sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem] leading-[1.05] tracking-tight mb-6" data-reveal>
+              <span class="text-[var(--color-growth-signal)]"><?php esc_html_e('You built something real.', 'eight28'); ?></span><br />
+              <span class="text-white/85"><?php esc_html_e('Why doesn\'t the market see it yet?', 'eight28'); ?></span>
             </h1>
 
             <!-- Lime accent rule -->
-            <div class="w-16 h-px bg-[var(--color-growth-signal)] mb-6"></div>
+            <div class="accent-rule w-16 h-px bg-[var(--color-growth-signal)] mb-6"></div>
 
-            <div class="space-y-3 max-w-xl">
+            <div class="space-y-3 max-w-xl" data-reveal>
               <p class="text-sm lg:text-base text-white/85 leading-relaxed">
-                You've worked harder than your competition. Your product is better. The calls aren't coming in like they should.
+                <?php esc_html_e('You\'ve worked harder than your competition. Your product is better. The calls aren\'t coming in like they should.', 'eight28'); ?>
               </p>
               <p class="text-sm lg:text-base font-medium text-white leading-relaxed">
-                That's what we fix.
+                <?php esc_html_e('That\'s what we fix.', 'eight28'); ?>
               </p>
               <p class="text-sm lg:text-base text-white/85 leading-relaxed">
-                828 builds the growth system that makes the market finally see and choose what you've already built.
+                <?php esc_html_e('828 builds the growth system that makes the market finally see and choose what you\'ve already built.', 'eight28'); ?>
               </p>
             </div>
 
             <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+            <div class="flex flex-col sm:flex-row gap-3 mt-6" data-reveal>
               <a
-                href="/contact"
-                class="group inline-flex items-center justify-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-6 py-3 rounded-sm font-body font-medium text-[12px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
+                href="<?php echo esc_url(eight28_url('/contact')); ?>"
+                class="cta-primary group inline-flex items-center justify-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-6 py-3 rounded-sm font-body font-medium text-[12px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
               >
-                BUILD MY GROWTH PLAN
+                <?php esc_html_e('BUILD MY GROWTH PLAN', 'eight28'); ?>
                 <svg class="w-4 h-4 transform transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -92,17 +93,18 @@ $industries   = eight28_get_industries();
 
               <a
                 href="tel:+19497755940"
-                class="group inline-flex items-center justify-center gap-2 bg-transparent text-white px-6 py-3 rounded-sm font-body font-medium text-[12px] uppercase tracking-[0.05em] border border-white/30 hover:border-[var(--color-growth-signal)] hover:text-[var(--color-growth-signal)] transition-all duration-200"
+                class="cta-ghost group inline-flex items-center justify-center gap-2 bg-transparent text-white px-6 py-3 rounded-sm font-body font-medium text-[12px] uppercase tracking-[0.05em] border border-white/30 hover:border-[var(--color-growth-signal)] hover:text-[var(--color-growth-signal)] transition-all duration-200"
               >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                Call US DIRECTLY (949) 775-5940
+                <?php esc_html_e('Call us directly', 'eight28'); ?> (949) 775-5940
               </a>
             </div>
 
             <!-- TidyCal: request a 30-min call -->
             <a
+              data-reveal
               href="https://tidycal.com/828marketingsolutions"
               target="_blank"
               rel="noopener noreferrer"
@@ -114,7 +116,7 @@ $industries   = eight28_get_industries();
                 <line x1="8" y1="2" x2="8" y2="6" />
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
-              Request a 30-min call
+              <?php esc_html_e('Request a 30-min call', 'eight28'); ?>
               <svg class="w-3.5 h-3.5 transform transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
@@ -123,11 +125,12 @@ $industries   = eight28_get_industries();
 
           <!-- BBB Accredited badge -->
           <a
+            data-reveal
             href="https://www.bbb.org/us/ca/irvine/profile/marketing-consultant/828-marketing-solutions-llc-1126-1000164367"
             target="_blank"
             rel="noopener noreferrer"
             class="bbb-shine group relative inline-flex items-center gap-3 mt-6 pl-2.5 pr-4 py-2 rounded-full bg-white/[0.06] border border-white/15 overflow-hidden hover:border-[var(--color-growth-signal)]/60 transition-colors duration-200"
-            aria-label="828 Marketing Solutions is a Better Business Bureau Accredited Business"
+            aria-label="<?php esc_attr_e('828 Marketing Solutions is a Better Business Bureau Accredited Business', 'eight28'); ?>"
           >
             <span class="bbb-pulse flex items-center justify-center w-8 h-8 rounded-full bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] shrink-0">
               <svg class="w-5 h-5" viewBox="0 0 50 50" fill="currentColor" aria-hidden="true">
@@ -135,42 +138,42 @@ $industries   = eight28_get_industries();
               </svg>
             </span>
             <span class="flex flex-col leading-tight">
-              <span class="font-display font-bold text-[13px] text-white tracking-tight">BBB Accredited Business</span>
+              <span class="font-display font-bold text-[13px] text-white tracking-tight"><?php esc_html_e('BBB Accredited Business', 'eight28'); ?></span>
               <span class="text-[10px] font-body uppercase tracking-[0.12em] text-white/55">Better Business Bureau</span>
             </span>
           </a>
 
           <!-- BOTTOM: 3 market opportunity stats — visual ballast to balance the dense form on the right -->
-          <div class="grid grid-cols-3 gap-3 lg:gap-4 pt-6 border-t border-white/10">
+          <div class="grid grid-cols-3 gap-3 lg:gap-4 pt-6 border-t border-white/10" data-reveal>
             <div>
               <p class="font-display font-bold text-2xl lg:text-3xl text-[var(--color-growth-signal)] tracking-tight leading-none mb-1.5">
-                $800B
+                <span data-count-to="800" data-count-prefix="$" data-count-suffix="B">$800B</span>
               </p>
               <p class="text-[10px] lg:text-[11px] text-white/65 leading-snug font-body uppercase tracking-[0.06em]">
-                Hispanic-owned business contribution
+                <?php esc_html_e('Hispanic-owned business contribution', 'eight28'); ?>
               </p>
             </div>
             <div>
               <p class="font-display font-bold text-2xl lg:text-3xl text-[var(--color-growth-signal)] tracking-tight leading-none mb-1.5">
-                7.7%
+                <span data-count-to="7.7" data-count-decimals="1" data-count-suffix="%">7.7%</span>
               </p>
               <p class="text-[10px] lg:text-[11px] text-white/65 leading-snug font-body uppercase tracking-[0.06em]">
-                Growth rate vs 0.46% US avg
+                <?php esc_html_e('Growth rate vs 0.46% US avg', 'eight28'); ?>
               </p>
             </div>
             <div>
               <p class="font-display font-bold text-2xl lg:text-3xl text-[var(--color-growth-signal)] tracking-tight leading-none mb-1.5">
-                $102B
+                <span data-count-to="102" data-count-prefix="$" data-count-suffix="B">$102B</span>
               </p>
               <p class="text-[10px] lg:text-[11px] text-white/65 leading-snug font-body uppercase tracking-[0.06em]">
-                Visibility gap to capture
+                <?php esc_html_e('Visibility gap to capture', 'eight28'); ?>
               </p>
             </div>
           </div>
         </div>
 
         <!-- RIGHT: ContactForm -->
-        <div class="lg:col-span-7">
+        <div class="lg:col-span-7" data-reveal="scale">
           <div class="render-contact-form"></div>
         </div>
 
@@ -183,58 +186,59 @@ $industries   = eight28_get_industries();
        Three symptoms — same emotion, three different ways the operator
        experiences it. Operator should recognize themselves in at least one.
        Cards with subtle elevation + bouncy hover lift. -->
-  <section class="bg-[var(--color-paper-soft)] border-b border-[rgba(26,28,41,0.06)]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
+  <section class="relative isolate overflow-clip bg-[var(--color-paper-soft)] border-b border-[rgba(26,28,41,0.06)]">
+    <div class="section-glow section-glow--tr" aria-hidden="true"></div>
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
 
-      <div class="text-center mb-10 max-w-2xl mx-auto">
-        <p class="eyebrow eyebrow-blue mb-3">If any of this sounds familiar</p>
+      <div class="text-center mb-10 max-w-2xl mx-auto" data-reveal>
+        <p class="eyebrow eyebrow-blue mb-3"><?php esc_html_e('If any of this sounds familiar', 'eight28'); ?></p>
         <h2 class="font-display font-bold text-2xl lg:text-3xl text-[var(--color-midnight-logic)] tracking-tight leading-tight">
-          Three symptoms. Same root cause.
+          <?php esc_html_e('Three symptoms. Same root cause.', 'eight28'); ?>
         </h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
 
         <!-- Symptom 1 -->
-        <div class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+        <div data-reveal class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
           <!-- Symptom number -->
           <span class="absolute top-5 right-6 font-display font-bold text-3xl text-[var(--color-growth-signal)]/20 group-hover:text-[var(--color-growth-signal)]/40 transition-colors duration-300">
             01
           </span>
 
           <h3 class="font-display font-bold text-xl lg:text-2xl text-[var(--color-midnight-logic)] mb-4 leading-tight pr-10">
-            The phone is quieter than it should be.
+            <?php esc_html_e('The phone is quieter than it should be.', 'eight28'); ?>
           </h3>
           <p class="text-[15px] text-[var(--color-metric-steel)] leading-relaxed">
-            Your work is good. Your reviews prove it. But the calls don't reflect it.
+            <?php esc_html_e('Your work is good. Your reviews prove it. But the calls don\'t reflect it.', 'eight28'); ?>
           </p>
         </div>
 
         <!-- Symptom 2 -->
-        <div class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+        <div data-reveal class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
           <span class="absolute top-5 right-6 font-display font-bold text-3xl text-[var(--color-growth-signal)]/20 group-hover:text-[var(--color-growth-signal)]/40 transition-colors duration-300">
             02
           </span>
 
           <h3 class="font-display font-bold text-xl lg:text-2xl text-[var(--color-midnight-logic)] mb-4 leading-tight pr-10">
-            You're priced like a commodity.
+            <?php esc_html_e('You\'re priced like a commodity.', 'eight28'); ?>
           </h3>
           <p class="text-[15px] text-[var(--color-metric-steel)] leading-relaxed">
-            You're competing with operators who do half the job. The market can't tell you apart.
+            <?php esc_html_e('You\'re competing with operators who do half the job. The market can\'t tell you apart.', 'eight28'); ?>
           </p>
         </div>
 
         <!-- Symptom 3 -->
-        <div class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
+        <div data-reveal class="group relative bg-white rounded-lg p-7 lg:p-8 border-t-4 border-[var(--color-growth-signal)] shadow-[0_4px_16px_-4px_rgba(26,28,41,0.08),0_2px_4px_-2px_rgba(26,28,41,0.04)] hover:shadow-[0_24px_48px_-12px_rgba(26,28,41,0.18),0_8px_16px_-6px_rgba(26,28,41,0.08)] hover:-translate-y-2 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]">
           <span class="absolute top-5 right-6 font-display font-bold text-3xl text-[var(--color-growth-signal)]/20 group-hover:text-[var(--color-growth-signal)]/40 transition-colors duration-300">
             03
           </span>
 
           <h3 class="font-display font-bold text-xl lg:text-2xl text-[var(--color-midnight-logic)] mb-4 leading-tight pr-10">
-            Referrals built you. They won't scale you.
+            <?php esc_html_e('Referrals built you. They won\'t scale you.', 'eight28'); ?>
           </h3>
           <p class="text-[15px] text-[var(--color-metric-steel)] leading-relaxed">
-            Word-of-mouth has a ceiling. You've hit it.
+            <?php esc_html_e('Word-of-mouth has a ceiling. You\'ve hit it.', 'eight28'); ?>
           </p>
         </div>
       </div>
@@ -309,7 +313,7 @@ $industries   = eight28_get_industries();
   ];
   ?>
 <!--   <section class="bg-[var(--color-paper)] py-20 lg:py-24 border-b border-[rgba(26,28,41,0.05)]">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
 
       
       <div class="text-center mb-12 max-w-2xl mx-auto">
@@ -554,12 +558,12 @@ $industries   = eight28_get_industries();
     <div class="relative">
 
       <!-- Section header -->
-      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mb-12">
+      <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8 mb-12" data-reveal>
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div class="max-w-2xl">
-            <p class="eyebrow eyebrow-lime mb-3">Industries</p>
+            <p class="eyebrow eyebrow-lime mb-3"><?php esc_html_e('Industries', 'eight28'); ?></p>
             <h2 class="font-display font-bold text-3xl lg:text-4xl xl:text-5xl text-white tracking-tight leading-tight">
-              We've solved this in:
+              <?php esc_html_e('We\'ve solved this in:', 'eight28'); ?>
             </h2>
           </div>
 
@@ -569,7 +573,7 @@ $industries   = eight28_get_industries();
               type="button"
               data-action="prev"
               class="flex items-center justify-center w-12 h-12 rounded-full border border-white/25 text-white hover:border-[var(--color-growth-signal)] hover:text-[var(--color-growth-signal)] transition-colors duration-200"
-              aria-label="Previous"
+              aria-label="<?php esc_attr_e('Previous', 'eight28'); ?>"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
             </button>
@@ -577,7 +581,7 @@ $industries   = eight28_get_industries();
               type="button"
               data-action="next"
               class="flex items-center justify-center w-12 h-12 rounded-full border border-white/25 text-white hover:border-[var(--color-growth-signal)] hover:text-[var(--color-growth-signal)] transition-colors duration-200"
-              aria-label="Next"
+              aria-label="<?php esc_attr_e('Next', 'eight28'); ?>"
             >
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             </button>
@@ -588,11 +592,12 @@ $industries   = eight28_get_industries();
       <!-- Carousel track — native horizontal scroll with snap -->
       <div
         id="ind-carousel-track"
-        class="flex gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-5 sm:px-8 lg:px-12 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        data-reveal
+        class="flex gap-4 lg:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-6 px-4 sm:px-6 lg:px-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
       >
         <?php foreach ($industries as $i => $ind): ?>
           <a
-            href="/industries/<?php echo esc_attr($ind['slug']); ?>"
+            href="<?php echo esc_url(eight28_url('/industries/' . $ind['slug'])); ?>"
             class="ind-card group relative shrink-0 snap-start w-[78vw] sm:w-[55vw] md:w-[42vw] lg:w-[28vw] xl:w-[24vw] aspect-[3/4] rounded-xl overflow-hidden bg-[var(--color-deep-insight)] hover:scale-[1.02] transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
           >
             <?php if (!empty($ind['image'])): ?>
@@ -630,7 +635,7 @@ $industries   = eight28_get_industries();
                 </h3>
 
                 <div class="inline-flex items-center gap-2 text-[11px] font-body font-medium uppercase tracking-[0.12em] text-white/85 group-hover:text-[var(--color-growth-signal)] transition-colors">
-                  Explore
+                  <?php esc_html_e('Explore', 'eight28'); ?>
                   <svg class="w-3.5 h-3.5 transform transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
                 </div>
               </div>
@@ -646,7 +651,7 @@ $industries   = eight28_get_industries();
             type="button"
             data-dot="<?php echo $i; ?>"
             class="ind-dot h-1.5 rounded-full transition-all duration-300 <?php echo $i === 0 ? 'w-8 bg-[var(--color-growth-signal)]' : 'w-1.5 bg-white/30 hover:bg-white/50'; ?>"
-            aria-label="Go to slide <?php echo $i + 1; ?>"
+            aria-label="<?php echo esc_attr(sprintf(__('Go to slide %d', 'eight28'), $i + 1)); ?>"
           ></button>
         <?php endforeach; ?>
       </div>
@@ -656,14 +661,18 @@ $industries   = eight28_get_industries();
   <!-- ═══════════════════════════════════════════════════════════════════════ 6.3  POV STATEMENT ═══ -->
   <section class="relative bg-[var(--color-deep-insight)] text-white overflow-hidden">
     <div class="circuit-overlay" aria-hidden="true"></div>
-    <div class="relative max-w-5xl mx-auto px-5 sm:px-8 lg:px-12 py-24 lg:py-32 text-center">
-      <p class="font-display font-bold text-[1.75rem] sm:text-[2.25rem] lg:text-[2.75rem] leading-[1.18] tracking-tight text-white max-w-3xl mx-auto">
-        Most agencies sell marketing tactics.<br />
-        We sell <span class="text-[var(--color-growth-signal)]">visibility</span> for businesses that already deserve it.
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 text-center">
+      <p class="font-display font-bold text-[1.75rem] sm:text-[2.25rem] lg:text-[2.75rem] leading-[1.18] tracking-tight text-white max-w-3xl mx-auto" data-reveal>
+        <?php esc_html_e('Most agencies sell marketing tactics.', 'eight28'); ?><br />
+        <?php printf(
+          /* translators: %s = the highlighted word "visibility" */
+          esc_html__('We sell %s for businesses that already deserve it.', 'eight28'),
+          '<span class="text-[var(--color-growth-signal)]">' . esc_html__('visibility', 'eight28') . '</span>'
+        ); ?>
       </p>
-      <div class="my-10 mx-auto w-16 h-px bg-[var(--color-growth-signal)]"></div>
-      <p class="font-display text-lg lg:text-xl text-white/85 leading-relaxed max-w-2xl mx-auto">
-        We don't make your business worth choosing — we make sure the market sees it's already worth choosing.
+      <div class="my-10 mx-auto w-16 h-px bg-[var(--color-growth-signal)]" data-reveal="scale"></div>
+      <p class="font-display text-lg lg:text-xl text-white/85 leading-relaxed max-w-2xl mx-auto" data-reveal>
+        <?php esc_html_e('We don\'t make your business worth choosing — we make sure the market sees it\'s already worth choosing.', 'eight28'); ?>
       </p>
     </div>
   </section>
@@ -671,7 +680,7 @@ $industries   = eight28_get_industries();
 
   <!-- ═══════════════════════════════════════════════════════════════════════ 6.4  CASE STUDY WALL ═══ -->
   <!-- <section id="case-studies" class="bg-[var(--color-paper-soft)] py-20 lg:py-24">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+    <div class="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 max-w-2xl mx-auto">
         <p class="eyebrow eyebrow-blue mb-3">Case Studies</p>
         <h2 class="font-display font-bold text-3xl lg:text-4xl text-[var(--color-midnight-logic)] tracking-tight leading-tight mb-4">They built it. We made the market see it.</h2>
@@ -851,16 +860,16 @@ $industries   = eight28_get_industries();
       <div class="circuit-overlay" aria-hidden="true"></div>
     <?php endif; ?>
 
-    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-24">
-      <div class="text-center mb-12 max-w-3xl mx-auto">
-        <p class="eyebrow eyebrow-lime mb-3">Authority</p>
-        <h2 class="font-display font-bold text-3xl lg:text-4xl text-white tracking-tight leading-tight">Trusted by the people who train the markets we serve.</h2>
+    <div class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <div class="text-center mb-12 max-w-3xl mx-auto" data-reveal>
+        <p class="eyebrow eyebrow-lime mb-3"><?php esc_html_e('Authority', 'eight28'); ?></p>
+        <h2 class="font-display font-bold text-3xl lg:text-4xl text-white tracking-tight leading-tight"><?php esc_html_e('Trusted by the people who train the markets we serve.', 'eight28'); ?></h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
 
         <!-- Block 1: Antonio Nava (NAMED) -->
-        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6">
+        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6" data-reveal>
           <!-- Avatar + badge chip row -->
           <div class="flex items-center gap-3 mb-5">
             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-strategic-blue)] text-white font-display font-bold text-sm tracking-tight shrink-0">
@@ -871,18 +880,18 @@ $industries   = eight28_get_industries();
             </span>
           </div>
 
-          <p class="eyebrow eyebrow-lime mb-3">Tax · Education</p>
+          <p class="eyebrow eyebrow-lime mb-3"><?php esc_html_e('Tax · Education', 'eight28'); ?></p>
           <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">Antonio Nava</h3>
           <p class="text-sm text-white/70 leading-relaxed mb-4">
-            Founder, NAVA Group · IRS EA · Stanford SLEO-Ed Fellow · #1 Best-Seller
+            <?php esc_html_e('Founder, NAVA Group · IRS EA · Stanford SLEO-Ed Fellow · #1 Best-Seller', 'eight28'); ?>
           </p>
           <p class="text-sm text-white/85 leading-relaxed">
-            Mannie speaks annually at the Tax Colloquium — NAVA School of Business's flagship national training summit — to the Latino tax professional community gathered from across the United States.
+            <?php esc_html_e('Mannie speaks annually at the Tax Colloquium — NAVA School of Business\'s flagship national training summit — to the Latino tax professional community gathered from across the United States.', 'eight28'); ?>
           </p>
         </div>
 
         <!-- Block 2: Laura Elena Martinez (NAMED) -->
-        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6">
+        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6" data-reveal>
           <div class="flex items-center gap-3 mb-5">
             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#7E2D3F] text-white font-display font-bold text-sm tracking-tight shrink-0">
               LM
@@ -892,18 +901,18 @@ $industries   = eight28_get_industries();
             </span>
           </div>
 
-          <p class="eyebrow eyebrow-lime mb-3">Business · Education</p>
+          <p class="eyebrow eyebrow-lime mb-3"><?php esc_html_e('Business · Education', 'eight28'); ?></p>
           <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">Laura Elena Martinez</h3>
           <p class="text-sm text-white/70 leading-relaxed mb-4">
-            Founder, Business Coaching Academy (BPPE) · 24,000+ community
+            <?php esc_html_e('Founder, Business Coaching Academy (BPPE) · 24,000+ community', 'eight28'); ?>
           </p>
           <p class="text-sm text-white/85 leading-relaxed">
-            Mannie is the marketing instructor inside Laura Elena's BPPE-recognized 7-week Business Coaching Academy for Latino entrepreneurs — and the annual marketing speaker at her Simposio de Negocios.
+            <?php esc_html_e('Mannie is the marketing instructor inside Laura Elena\'s BPPE-recognized 7-week Business Coaching Academy for Latino entrepreneurs — and the annual marketing speaker at her Simposio de Negocios.', 'eight28'); ?>
           </p>
         </div>
 
         <!-- Block 3: Dr. Mia Chorney (ANONYMIZED — per brief 8.3) -->
-        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6">
+        <div class="border-l-2 border-[var(--color-growth-signal)] pl-6" data-reveal>
           <div class="flex items-center gap-3 mb-5">
             <div class="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-deep-insight)] text-white font-display font-bold text-sm tracking-tight shrink-0">
               HC
@@ -913,13 +922,13 @@ $industries   = eight28_get_industries();
             </span>
           </div>
 
-          <p class="eyebrow eyebrow-lime mb-3">Healthcare · National</p>
-          <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">National Healthcare Leader</h3>
+          <p class="eyebrow eyebrow-lime mb-3"><?php esc_html_e('Healthcare · National', 'eight28'); ?></p>
+          <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug"><?php esc_html_e('National Healthcare Leader', 'eight28'); ?></h3>
           <p class="text-sm text-white/70 leading-relaxed mb-4">
-            Arizona · MD board-certified · Women's health · National platforms
+            <?php esc_html_e('Arizona · MD board-certified · Women\'s health · National platforms', 'eight28'); ?>
           </p>
           <p class="text-sm text-white/85 leading-relaxed">
-            828 builds strategic content and brand foundations for a recognized leader in women's cardiovascular health.
+            <?php esc_html_e('828 builds strategic content and brand foundations for a recognized leader in women\'s cardiovascular health.', 'eight28'); ?>
           </p>
         </div>
       </div>
@@ -927,30 +936,40 @@ $industries   = eight28_get_industries();
   </section>
 
 
+  <!-- ═══════════════════════════════════════════════════════════════════════ 6.6.5  FAQ ═══ -->
+  <?php get_template_part('template-parts/faq', null, array(
+    'faqs'    => eight28_get_faqs('home'),
+    'heading' => __('Questions operators ask before they call.', 'eight28'),
+    'intro'   => __('Straight answers about how we work, what it costs and where to start.', 'eight28'),
+  )); ?>
+
+
   <!-- ═══════════════════════════════════════════════════════════════════════ 6.7  FINAL CTA — "NO MORE QUIET PHONES" ═══ -->
-  <section class="bg-[var(--color-paper-soft)] py-20 lg:py-24">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+  <section class="relative isolate overflow-clip bg-[var(--color-paper-soft)] py-20 lg:py-24">
+    <div class="section-glow section-glow--bl" aria-hidden="true"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <!-- CTA Card on dark bg with grid texture -->
-      <div class="relative overflow-hidden rounded-lg bg-[var(--color-midnight-logic)] text-white px-6 sm:px-10 lg:px-16 py-14 lg:py-20 text-center">
+      <div class="relative overflow-hidden rounded-lg bg-[var(--color-midnight-logic)] text-white px-6 sm:px-10 lg:px-16 py-14 lg:py-20 text-center shadow-[0_32px_64px_-24px_rgba(26,28,41,0.45)]" data-reveal="scale">
         <div class="circuit-overlay" aria-hidden="true"></div>
+        <span class="brand-mark brand-mark-float absolute -left-24 -bottom-28 w-[26rem] text-[var(--color-growth-signal)] opacity-[0.08]" aria-hidden="true"></span>
 
         <div class="relative">
-          <p class="eyebrow eyebrow-lime mb-5">Tired of guessing?</p>
+          <p class="eyebrow eyebrow-lime mb-5"><?php esc_html_e('Tired of guessing?', 'eight28'); ?></p>
 
           <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1] mb-6">
-            No more quiet phones.
+            <?php esc_html_e('No more quiet phones.', 'eight28'); ?>
           </h2>
 
           <p class="text-base lg:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto mb-10">
-            You've called three agencies. Heard three pitches. Got zero answers about why the market isn't seeing you. We don't pitch. We diagnose.
+            <?php esc_html_e('You\'ve called three agencies. Heard three pitches. Got zero answers about why the market isn\'t seeing you. We don\'t pitch. We diagnose.', 'eight28'); ?>
           </p>
 
           <a
             href="tel:+19497755940"
-            class="group inline-flex items-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-7 py-4 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
+            class="cta-primary group inline-flex items-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-7 py-4 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
           >
-            Call us now — (949) 775-5940
+            <?php esc_html_e('Call us now', 'eight28'); ?> — (949) 775-5940
             <svg class="w-4 h-4 transform transition-transform duration-200 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -958,7 +977,7 @@ $industries   = eight28_get_industries();
           </a>
 
           <p class="mt-6 text-xs text-white/55 italic font-body">
-            Free 30-min diagnostic · No pitch · No fluff
+            <?php esc_html_e('Free 30-min diagnostic · No pitch · No fluff', 'eight28'); ?>
           </p>
         </div>
       </div>

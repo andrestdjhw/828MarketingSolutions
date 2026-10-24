@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
+import { LANG, t, localizeUrl } from "../i18n"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    828 CHATBOT — Hardcoded responses, no API
    ─────────────────────────────────────────────────────────────────────────
    - Adapted from Imvera Group reference component
    - Brand: Midnight Logic + Growth Signal lime, Helvetica + Nebulica
-   - Bilingual EN/ES via simple language detection on user input
+   - Bilingual EN/ES via simple language detection on user input.
+     On /es/ pages it greets and answers in Spanish by default.
    - Responses cover: 5-Phase Ecosystem, case studies, industries, contact
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -14,11 +16,11 @@ const PHONE_DISPLAY = "+1 (949) 775-5940"
 const PHONE_LINK    = "tel:+19497755940"
 const EMAIL_DISPLAY = "info@828marketingsolutions.com"
 const EMAIL_LINK    = "mailto:info@828marketingsolutions.com"
-const CONTACT_LINK  = "/contact"
-const CASES_LINK    = "/case-studies"
-const HOW_LINK      = "/how-we-work"
-const ABOUT_LINK    = "/about"
-const INDUSTRIES_LINK = "/industries"
+const CONTACT_LINK  = localizeUrl("/contact")
+const CASES_LINK    = localizeUrl("/case-studies")
+const HOW_LINK      = localizeUrl("/how-we-work")
+const ABOUT_LINK    = localizeUrl("/about")
+const INDUSTRIES_LINK = localizeUrl("/industries")
 
 // ── Icons ─────────────────────────────────────────────────────
 function BotIcon({ className = "" }) {
@@ -95,7 +97,8 @@ function msg(text, links = []) {
 
 function getBotResponse(rawInput) {
   const i = rawInput.toLowerCase()
-  const es = isSpanish(rawInput)
+  // Spanish if the visitor writes in Spanish, or if they're browsing /es/.
+  const es = isSpanish(rawInput) || LANG === "es"
 
   // ─── 5-Phase Ecosystem (general) ───────────────────────────
   if (i.includes("5-phase") || i.includes("5 phase") || i.includes("ecosystem") ||
@@ -119,7 +122,7 @@ function getBotResponse(rawInput) {
       i.includes("diagnostic") || i.includes("diagnostico") || i.includes("diagnóstico")) {
     return msg(
       es
-        ? "El Industry Intelligence Report (Phase 1) es nuestro punto de entrada. Es un análisis estratégico de tu industria, tu competencia, y por qué el mercado no te está viendo aún. La mayoría de clientes empiezan acá — algunos solo necesitan esto para corregir el rumbo internamente. Otros descubren que necesitan 2, 3, o las cinco fases. El reporte nos dice qué está roto — y en qué orden arreglarlo."
+        ? "El Industry Intelligence Report (Phase 1) es nuestro punto de entrada. Es un análisis estratégico de tu industria, tu competencia, y por qué el mercado no te está viendo aún. La mayoría de los clientes empieza aquí — algunos solo necesitan esto para corregir el rumbo internamente. Otros descubren que necesitan 2, 3, o las cinco fases. El reporte nos dice qué está roto — y en qué orden arreglarlo."
         : "The Industry Intelligence Report (Phase 1) is our diagnostic gate. It's a strategic analysis of your industry, competition, and exactly why the market isn't seeing you yet. Most clients start here — some only need Phase 1 to course-correct internally. Others discover they need 2, 3, or all five phases. The report tells us what's broken — and the order to fix it.",
       [
         { label: es ? "Cómo trabajamos" : "How We Work", href: HOW_LINK },
@@ -135,7 +138,7 @@ function getBotResponse(rawInput) {
       i.includes("transformation") || i.includes("transformacion") || i.includes("transformación")) {
     return msg(
       es
-        ? "Tenemos 8 transformaciones reales documentadas: restaurantes, contratistas de paisajismo, limpieza comercial, tortillerías B2B, wellness, drywall, y techos. Todas las métricas en USD. Por ejemplo: un restaurante de Orange County logró 225 conversiones en 90 días a $19.59 por lead. Un landscape contractor del Inland Empire: 45 conversiones a $97.48 CPL en mercado hipercompetitivo. Mirá los 8 cases completos en la página de Case Studies."
+        ? "Tenemos 8 transformaciones reales documentadas: restaurantes, contratistas de paisajismo, limpieza comercial, tortillerías B2B, wellness, drywall, y techos. Todas las métricas en USD. Por ejemplo: un restaurante de Orange County logró 225 conversiones en 90 días a $19.59 por lead. Un landscape contractor del Inland Empire: 45 conversiones a $97.48 CPL en mercado hipercompetitivo. Mira los 8 casos completos en la página de Casos de éxito."
         : "We have 8 documented real transformations: restaurants, landscape contractors, commercial cleaning, B2B tortilleria, wellness, drywall, and roofing. All metrics in USD. For example: an OC restaurant achieved 225 conversions in 90 days at $19.59 CPL. An Inland Empire landscape contractor: 45 conversions at $97.48 CPL in a hyper-competitive market. See all 8 cases on the Case Studies page.",
       [
         { label: es ? "Ver casos de estudio" : "View Case Studies", href: CASES_LINK },
@@ -171,7 +174,7 @@ function getBotResponse(rawInput) {
       i.includes("how much") || i.includes("fee") || i.includes("tarifa")) {
     return msg(
       es
-        ? "No publicamos precios en el sitio. Cada operación es distinta — un restaurante de 30 cubiertos, uno multi-local, y un contratista de 50 personas necesitan scopes diferentes. Empezamos siempre con Phase 1 (el diagnóstico), y de ahí cotizamos basados en lo que realmente necesitás. Sin paquetes genéricos."
+        ? "No publicamos precios en el sitio. Cada operación es distinta — un restaurante de 30 cubiertos, uno multi-local, y un contratista de 50 personas necesitan scopes diferentes. Empezamos siempre con Phase 1 (el diagnóstico), y de ahí cotizamos con base en lo que realmente necesitas. Sin paquetes genéricos."
         : "We don't post pricing on the site. Every operation is different — a 30-seat restaurant, a multi-location group, and a 50-person contractor each need different scopes. We always start with Phase 1 (the diagnosis), then quote based on what you actually need. No generic packages.",
       [
         { label: es ? "Agendar consulta" : "Book a Strategy Call", href: CONTACT_LINK },
@@ -202,7 +205,7 @@ function getBotResponse(rawInput) {
       i.includes("schedule") || i.includes("programa") || i.includes("meeting") || i.includes("reunión") || i.includes("reunion")) {
     return msg(
       es
-        ? "Podés agendar una consulta de 30 minutos sin compromiso vía TidyCal en nuestra página de contacto, o llamarnos directamente. Sin pitch, sin relleno — solo el diagnóstico."
+        ? "Puedes agendar una consulta de 30 minutos sin compromiso vía TidyCal en nuestra página de contacto, o llamarnos directamente. Sin pitch, sin relleno — solo el diagnóstico."
         : "You can book a free 30-minute strategy call via TidyCal on our contact page, or call us directly. No pitch, no fluff — just the diagnosis.",
       [
         { label: es ? "Agendar consulta" : "Book a Strategy Call", href: CONTACT_LINK },
@@ -232,7 +235,7 @@ function getBotResponse(rawInput) {
       i.includes("hola") || i.includes("buenas") || i.includes("buen dia") || i.includes("buen día")) {
     return msg(
       es
-        ? "¡Hola! Soy el asistente de 828. Puedo ayudarte con info sobre nuestro 5-Phase Ecosystem, casos de estudio, industrias, o agendar una consulta. ¿Qué te trae por acá?"
+        ? "¡Hola! Soy el asistente de 828. Puedo ayudarte con info sobre nuestro 5-Phase Ecosystem, casos de estudio, industrias, o agendar una consulta. ¿Qué te trae por aquí?"
         : "Hi! I'm the 828 assistant. I can help with info on our 5-Phase Ecosystem, case studies, industries, or booking a strategy call. What brings you here?",
       [
         { label: es ? "Cómo trabajamos" : "How We Work", href: HOW_LINK },
@@ -262,12 +265,12 @@ function Chatbot828() {
   const [messages,     setMessages]     = useState([
     {
       id: 1,
-      text: "Hi — I'm the 828 Strategy Assistant. I can help with our 5-Phase Ecosystem, case studies, industries, or booking a strategy call. Ask in English or Spanish.",
+      text: t("Hi — I'm the 828 Strategy Assistant. I can help with our 5-Phase Ecosystem, case studies, industries, or booking a strategy call. Ask in English or Spanish."),
       sender: "bot",
       timestamp: new Date(),
       links: [
-        { label: "How We Work", href: HOW_LINK },
-        { label: "Book a Strategy Call", href: CONTACT_LINK },
+        { label: t("How We Work"), href: HOW_LINK },
+        { label: t("Book a Strategy Call"), href: CONTACT_LINK },
       ]
     }
   ])
@@ -275,12 +278,12 @@ function Chatbot828() {
   const endRef = useRef(null)
 
   const quickActions = useMemo(() => [
-    { text: "5-Phase Ecosystem",  num: "01" },
-    { text: "Case Studies",       num: "02" },
-    { text: "Industries",         num: "03" },
-    { text: "Pricing",            num: "04" },
-    { text: "Bilingual Services", num: "05" },
-    { text: "Book a Call",        num: "06" },
+    { text: t("5-Phase Ecosystem"),  num: "01" },
+    { text: t("Case Studies"),       num: "02" },
+    { text: t("Industries"),         num: "03" },
+    { text: t("Pricing"),            num: "04" },
+    { text: t("Bilingual Services"), num: "05" },
+    { text: t("Book a Call"),        num: "06" },
   ], [])
 
   useEffect(() => {
@@ -307,7 +310,7 @@ function Chatbot828() {
   const STEEL    = "#6D7A8A"
 
   return (
-    <div className="fixed bottom-4 right-4 z-[9999] sm:bottom-5 sm:right-5">
+    <div className="fixed bottom-4 right-4 z-[9999] sm:bottom-5 sm:right-5" style={{ viewTransitionName: "chatbot" }}>
 
       {/* ── Chat window ── */}
       {isOpen && (
@@ -351,7 +354,7 @@ function Chatbot828() {
                     className="text-[10px] font-medium uppercase tracking-[0.18em]"
                     style={{ color: LIME, fontFamily: "var(--font-body)" }}
                   >
-                    Connecting Intelligence with Intention
+                    {t("Connecting Intelligence with Intention")}
                   </p>
                   <h3
                     className="mt-1 text-[0.95rem] font-bold tracking-[-0.01em]"
@@ -365,7 +368,7 @@ function Chatbot828() {
                       className="text-[10px] font-medium uppercase tracking-[0.14em]"
                       style={{ color: "rgba(255,255,255,0.7)" }}
                     >
-                      Online now
+                      {t("Online now")}
                     </p>
                   </div>
                 </div>
@@ -378,7 +381,7 @@ function Chatbot828() {
                 style={{ background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.15)" }}
                 onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = MIDNIGHT }}
                 onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.1)"; e.currentTarget.style.color = "#fff" }}
-                aria-label="Close chat"
+                aria-label={t("Close chat")}
               >
                 <CloseIcon className="h-4 w-4" />
               </button>
@@ -446,7 +449,7 @@ function Chatbot828() {
                 className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em]"
                 style={{ color: LIME, fontFamily: "var(--font-body)" }}
               >
-                Quick topics
+                {t("Quick topics")}
               </p>
               <div className="flex flex-wrap gap-2">
                 {quickActions.map(action => (
@@ -474,7 +477,7 @@ function Chatbot828() {
                 type="text"
                 value={inputMessage}
                 onChange={e => setInputMessage(e.target.value)}
-                placeholder="Ask in English or Spanish…"
+                placeholder={t("Ask in English or Spanish…")}
                 className="min-w-0 flex-1 rounded-full px-4 py-2.5 text-sm outline-none transition"
                 style={{ background: PAPER, border: `1px solid rgba(26,28,41,0.1)`, color: MIDNIGHT, fontFamily: "var(--font-body)" }}
                 onFocus={e => { e.currentTarget.style.borderColor = LIME; e.currentTarget.style.background = "#fff" }}
@@ -487,7 +490,7 @@ function Chatbot828() {
                 style={{ background: LIME, color: MIDNIGHT, boxShadow: `0 8px 20px rgba(163,203,55,0.4)` }}
                 onMouseEnter={e => { e.currentTarget.style.opacity = "0.85" }}
                 onMouseLeave={e => { e.currentTarget.style.opacity = "1" }}
-                aria-label="Send message"
+                aria-label={t("Send message")}
               >
                 <SendIcon className="h-4 w-4" />
               </button>
@@ -529,7 +532,7 @@ function Chatbot828() {
         }}
         onMouseEnter={e => { e.currentTarget.style.transform = "scale(1.05)" }}
         onMouseLeave={e => { e.currentTarget.style.transform = "scale(1)" }}
-        aria-label={isOpen ? "Close chat" : "Open chat"}
+        aria-label={isOpen ? t("Close chat") : t("Open chat")}
       >
         {!isOpen && (
           <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5">

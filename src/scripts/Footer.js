@@ -1,4 +1,6 @@
 import React from "react"
+import { t, localizeUrl } from "../i18n"
+import { OPEN_EVENT as OPEN_CONSENT_EVENT } from "./CookieConsent"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    828 FOOTER v2-Final — per brief Section 5.3
@@ -47,7 +49,7 @@ const BBBAccreditedBadge = () => (
     href="https://www.bbb.org/us/ca/irvine/profile/marketing-consultant/828-marketing-solutions-llc-1126-1000164367"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="828 Marketing Solutions is a Better Business Bureau Accredited Business"
+    aria-label={t("828 Marketing Solutions is a Better Business Bureau Accredited Business")}
     className="bbb-shine group relative inline-flex items-center gap-3 mt-6 pl-2.5 pr-4 py-2 rounded-full bg-white/[0.06] border border-white/15 overflow-hidden hover:border-[var(--color-growth-signal)]/60 transition-colors duration-200"
   >
     <span className="bbb-pulse flex items-center justify-center w-8 h-8 rounded-full bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] shrink-0">
@@ -56,7 +58,7 @@ const BBBAccreditedBadge = () => (
       </svg>
     </span>
     <span className="flex flex-col leading-tight">
-      <span className="font-display font-bold text-[13px] text-white tracking-tight">BBB Accredited Business</span>
+      <span className="font-display font-bold text-[13px] text-white tracking-tight">{t("BBB Accredited Business")}</span>
       <span className="text-[10px] font-body uppercase tracking-[0.12em] text-white/55">Better Business Bureau</span>
     </span>
   </a>
@@ -100,7 +102,7 @@ function Footer({ logoUrl, bgUrl }) {
         <div className="circuit-overlay" aria-hidden="true"></div>
       )}
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
+      <div className="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
 
         {/* ─── 4 columns ─────────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
@@ -113,7 +115,7 @@ function Footer({ logoUrl, bgUrl }) {
               <span className="block font-display text-3xl text-white font-bold tracking-tight mb-5">828</span>
             )}
             <p className="font-display text-lg lg:text-xl text-white leading-snug max-w-xs">
-              Connecting Intelligence with Intention.
+              {t("Connecting Intelligence with Intention.")}
             </p>
 
             <BBBAccreditedBadge />
@@ -123,21 +125,21 @@ function Footer({ logoUrl, bgUrl }) {
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              Serving all 50 states
+              {t("Serving all 50 states")}
             </p>
           </div>
 
           {/* Col 2: Pages */}
           <div className="md:col-span-3">
-            <h3 className="eyebrow eyebrow-lime mb-5">Pages</h3>
+            <h3 className="eyebrow eyebrow-lime mb-5">{t("Pages")}</h3>
             <ul className="space-y-3">
               {NAV_ITEMS.map(({ label, href }) => (
                 <li key={label}>
                   <a
-                    href={href}
+                    href={localizeUrl(href)}
                     className="text-sm text-white/85 hover:text-[var(--color-growth-signal)] transition-colors duration-150"
                   >
-                    {label}
+                    {t(label)}
                   </a>
                 </li>
               ))}
@@ -146,7 +148,7 @@ function Footer({ logoUrl, bgUrl }) {
 
           {/* Col 3: Contact */}
           <div className="md:col-span-3">
-            <h3 className="eyebrow eyebrow-lime mb-5">Contact</h3>
+            <h3 className="eyebrow eyebrow-lime mb-5">{t("Contact")}</h3>
 
             <address className="not-italic space-y-3">
               <p className="text-sm text-white/85 leading-relaxed">
@@ -172,7 +174,7 @@ function Footer({ logoUrl, bgUrl }) {
 
           {/* Col 4: Social */}
           <div className="md:col-span-2">
-            <h3 className="eyebrow eyebrow-lime mb-5">Follow</h3>
+            <h3 className="eyebrow eyebrow-lime mb-5">{t("Follow")}</h3>
             <div className="flex flex-wrap items-center gap-2">
               {SOCIALS.map(({ label, href, Icon }) => (
                 <a
@@ -196,21 +198,30 @@ function Footer({ logoUrl, bgUrl }) {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-xs text-white/55">
-              © {year} 828 Marketing Solutions, LLC. Built on Data. Designed to Win.
+              © {year} 828 Marketing Solutions, LLC. {t("Built on Data. Designed to Win.")}
             </p>
             <div className="flex items-center gap-5 text-xs">
               <a
-                href="/privacy-policy"
+                href={localizeUrl("/privacy-policy")}
                 className="text-white/55 hover:text-white transition-colors duration-150"
               >
-                Privacy Policy
+                {t("Privacy Policy")}
               </a>
               <a
-                href="/terms-conditions"
+                href={localizeUrl("/terms-conditions")}
                 className="text-white/55 hover:text-white transition-colors duration-150"
               >
-                Terms &amp; Conditions
+                {t("Terms & Conditions")}
               </a>
+              {/* Reopens the cookie banner (CookieConsent.js) so visitors can
+                  change their choice at any time. */}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                className="text-white/55 hover:text-white transition-colors duration-150"
+              >
+                {t("Privacy choices")}
+              </button>
             </div>
           </div>
         </div>

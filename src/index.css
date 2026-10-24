@@ -75,6 +75,12 @@
   --color-paper:          #FFFFFF;
   --color-paper-soft:     #F7F8FA;   /* very-light-gray for case-card alternation */
 
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  /* Main content width → `max-w-site`. Paired with px-4 sm:px-6 lg:px-8
+     side padding. Narrower reading blocks (centered headlines, CTAs, legal
+     prose) keep their own max-w-3xl/4xl/5xl. */
+  --container-site: 90rem;           /* 1440px */
+
   /* ── Typography (Section 3.2) ────────────────────────────────────────── */
   --font-display: "Helvetica", "Helvetica Neue", Arial, sans-serif;
   --font-body:    "Nebulica", "Nebulica Web", "Inter", system-ui, sans-serif;
@@ -127,6 +133,27 @@ h1, h2, h3, h4, h5, h6 {
   background-size: 80px 80px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+/* 828 brand mark as a background accent for empty areas.
+   The PNG (images/brand/828-mark.png — isotipo without the ®) is used as a
+   MASK, so the mark takes the element's text color: set color + opacity with
+   utilities, e.g. class="brand-mark text-[var(--color-deep-insight)] opacity-[0.06]".
+   Always decorative: add aria-hidden="true". */
+.brand-mark {
+  display: block;
+  aspect-ratio: 800 / 639;
+  background-color: currentColor;
+  -webkit-mask: url("../images/brand/828-mark.png") center / contain no-repeat;
+  mask: url("../images/brand/828-mark.png") center / contain no-repeat;
+  pointer-events: none;
+  user-select: none;
+}
+/* Optional: very slow drift so large marks don't feel pasted on. */
+.brand-mark-float { animation: brand-mark-float 14s ease-in-out infinite; }
+@keyframes brand-mark-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%      { transform: translate3d(0, -14px, 0) rotate(-2deg); }
 }
 
 /* Subtle data-node circuit (SVG-based, more illustrative) — used in hero areas.
@@ -220,4 +247,300 @@ h1, h2, h3, h4, h5, h6 {
 @media (prefers-reduced-motion: reduce) {
   .bbb-pulse,
   .bbb-shine::after { animation: none; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MOTION & POLISH (Oct 2026)
+   One shared easing + a few durations so every transition on the site feels
+   like the same system. Everything below is switched off for visitors with
+   "reduce motion" enabled (see the block at the end).
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 700ms;
+}
+
+html { scroll-behavior: smooth; }
+
+/* ─── CTAs ───────────────────────────────────────────────────────────────
+   Primary (lime): soft top-to-bottom gradient, inner highlight and a lime
+   glow, so the button reads as something you can press. Lifts on hover,
+   settles on click, light sweep on hover. Lime stays a spark: only the
+   button and its glow, never the surrounding area. */
+.cta-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #B4D756 0%, var(--color-growth-signal) 55%, #96BD2E 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(26, 28, 41, 0.12),
+    0 1px 2px rgba(26, 28, 41, 0.18),
+    0 8px 22px -8px rgba(163, 203, 55, 0.65);
+  transition:
+    transform var(--dur-base) var(--ease-out-soft),
+    box-shadow var(--dur-base) var(--ease-out-soft),
+    filter var(--dur-fast) ease;
+}
+.cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform var(--dur-slow) var(--ease-out-soft);
+  pointer-events: none;
+}
+.cta-primary:hover {
+  filter: none;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(26, 28, 41, 0.12),
+    0 2px 4px rgba(26, 28, 41, 0.18),
+    0 16px 32px -10px rgba(163, 203, 55, 0.8);
+}
+.cta-primary:hover::after { transform: translateX(120%); }
+.cta-primary:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    inset 0 2px 4px rgba(26, 28, 41, 0.18),
+    0 4px 12px -6px rgba(163, 203, 55, 0.6);
+  transition-duration: 80ms;
+}
+.cta-primary:disabled,
+.cta-primary[aria-disabled="true"] {
+  transform: none;
+  box-shadow: none;
+}
+.cta-primary:disabled::after { display: none; }
+
+/* Ghost (outline on dark backgrounds) */
+.cta-ghost {
+  backdrop-filter: blur(2px);
+  transition:
+    transform var(--dur-base) var(--ease-out-soft),
+    background-color var(--dur-base) ease,
+    border-color var(--dur-base) ease,
+    color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease;
+}
+.cta-ghost:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 1px rgba(163, 203, 55, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+}
+.cta-ghost:active { transform: translateY(0) scale(0.985); transition-duration: 80ms; }
+
+/* Visible keyboard focus for every CTA */
+.cta-primary:focus-visible,
+.cta-ghost:focus-visible {
+  outline: 2px solid var(--color-growth-signal);
+  outline-offset: 3px;
+}
+
+/* ─── Scroll reveal ──────────────────────────────────────────────────────
+   Templates mark blocks with data-reveal (optionally ="left" / ="scale").
+   Content is only hidden once the head script has added .js-reveal, so
+   without JavaScript everything is simply visible. src/scripts/motion.js
+   adds .is-revealed when the block enters the viewport and staggers
+   siblings through --reveal-delay. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out-soft),
+    transform var(--dur-slow) var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal [data-reveal="left"]  { transform: translate3d(-24px, 0, 0); }
+.js-reveal [data-reveal="scale"] { transform: scale(0.97); }
+.js-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────
+   Background image settles in (slow zoom-out), the lime accent rule draws
+   itself, and the circuit pattern drifts slowly behind the dark sections. */
+.hero-bg {
+  animation: hero-bg-settle 2.4s var(--ease-out-soft) both;
+  transform-origin: 60% 40%;
+}
+/* Transform only — some heroes set their own image opacity (legal pages). */
+@keyframes hero-bg-settle {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+
+.accent-rule {
+  transform-origin: left center;
+  animation: accent-draw 900ms var(--ease-out-soft) 450ms both;
+}
+.accent-rule-center { transform-origin: center; }
+@keyframes accent-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.circuit-overlay {
+  animation: circuit-drift 60s linear infinite;
+}
+@keyframes circuit-drift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 80px 160px, 160px 80px; }
+}
+
+/* Soft lime glow behind the hero copy — very low opacity, slow breathing. */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+  width: 46rem;
+  height: 46rem;
+  left: -12rem;
+  top: -14rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(163, 203, 55, 0.16) 0%, rgba(163, 203, 55, 0) 65%);
+  animation: hero-glow-breathe 9s ease-in-out infinite;
+}
+@keyframes hero-glow-breathe {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1);    opacity: 0.85; }
+  50%      { transform: translate3d(3rem, 2rem, 0) scale(1.08); opacity: 1; }
+}
+
+/* ─── Section glow ───────────────────────────────────────────────────────
+   The hero's lime glow, reused to give light sections some life.
+   Usage: section gets `relative isolate overflow-clip`, then as its first
+   child <div class="section-glow section-glow--tr" aria-hidden="true"></div>.
+   - isolate + z-index:-1 → glow paints above the section background but
+     below its content, without touching the content's markup.
+   - overflow-clip (not hidden) → crops the glow without breaking the
+     position:sticky columns inside some of these sections.
+   Brand rule: lime is the spark, never the field — keep it at a corner and
+   low opacity, never centered behind a whole section. */
+.section-glow {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: min(46rem, 130vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(163, 203, 55, 0.26) 0%, rgba(163, 203, 55, 0.11) 30%, rgba(163, 203, 55, 0) 64%);
+  animation: hero-glow-breathe 11s ease-in-out infinite;
+}
+.section-glow--tl { left: -13rem; top: -15rem; }
+.section-glow--tr { right: -13rem; top: -15rem; animation-delay: -3s; }
+.section-glow--bl { left: -13rem; bottom: -17rem; animation-delay: -6s; }
+.section-glow--br { right: -13rem; bottom: -17rem; animation-delay: -8s; }
+
+/* ─── Navigation ─────────────────────────────────────────────────────────
+   Desktop links: lime underline grows from the left on hover and stays on
+   the current page. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-growth-signal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-out-soft);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Mobile menu: items slide in one after another when the menu opens. */
+.mobile-item {
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  transition:
+    opacity var(--dur-base) var(--ease-out-soft),
+    transform var(--dur-base) var(--ease-out-soft);
+}
+[data-open="true"] .mobile-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 40ms + 60ms);
+}
+
+/* ─── FAQ accordion (native <details>) ──────────────────────────────────
+   The "+" turns into "−" on open. The answer height animates in browsers
+   that support ::details-content + interpolate-size (Chrome/Edge 131+);
+   elsewhere it simply opens, and the text fades in either way. */
+.faq-icon-v {
+  transition: transform var(--dur-base) var(--ease-out-soft), opacity var(--dur-base) ease;
+}
+.faq-item[open] .faq-icon-v { transform: rotate(90deg); opacity: 0; }
+
+.faq-item { interpolate-size: allow-keywords; }
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size var(--dur-base) var(--ease-out-soft),
+    content-visibility var(--dur-base) allow-discrete;
+}
+.faq-item[open]::details-content { block-size: auto; }
+
+.faq-item[open] .faq-answer {
+  animation: faq-answer-in var(--dur-base) var(--ease-out-soft) both;
+}
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+}
+
+/* ─── Page transitions ───────────────────────────────────────────────────
+   Cross-document View Transitions (Chrome/Edge 126+, Safari 18.2+). Other
+   browsers just navigate normally. The navbar and the floating language
+   switcher carry their own view-transition-name so they stay put while the
+   page content fades. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+  animation: vt-fade-out 180ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in 360ms var(--ease-out-soft) both;
+}
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+}
+
+/* ─── Reduced motion: keep the polish, drop the movement ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero-bg,
+  .accent-rule,
+  .circuit-overlay,
+  .hero-glow,
+  .section-glow,
+  .brand-mark-float { animation: none; }
+  .cta-primary,
+  .cta-ghost,
+  .cta-primary::after,
+  .nav-link::after,
+  .mobile-item { transition: none; }
+  .cta-primary:hover,
+  .cta-ghost:hover { transform: none; }
+  .mobile-item { opacity: 1; transform: none; }
+  .faq-icon-v,
+  .faq-item::details-content { transition: none; }
+  .faq-item[open] .faq-answer { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }

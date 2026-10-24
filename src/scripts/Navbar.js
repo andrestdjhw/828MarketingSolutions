@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react"
+import { LANG, t, localizeUrl } from "../i18n"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    828 NAVBAR v2-Final — per brief Section 5.2 + Daniel's topbar override
@@ -8,7 +9,9 @@ import React, { useState, useEffect } from "react"
        Left: geotag + email + phone (clickable). Right: social icons.
        Hidden on mobile. Disappears on scroll down (only the navbar stays sticky).
      - Navbar (below topbar): white bg, sticky.
-       5 nav items + EN/ES toggle + Growth Signal CTA.
+       5 nav items + Growth Signal CTA.
+     - The EN/ES switch is NOT here: it floats bottom-left on every page
+       (src/scripts/LanguageSwitcher.js) so the longer Spanish labels fit.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const NAV_ITEMS = [
@@ -22,7 +25,7 @@ const NAV_ITEMS = [
 
 // Google Maps link to the Irvine office (reused across footer + contact)
 const MAPS_URL = "https://maps.app.goo.gl/F2Ym733cgFKYhkka6"
-const GEOTAG_LABEL = "Serving Orange County & Beyond"
+const GEOTAG_LABEL = t("Serving Orange County & Beyond")
 
 const SOCIALS = [
   { label: "Facebook",  href: "https://www.facebook.com/828MarketingSolutions" },
@@ -102,16 +105,27 @@ const SOCIAL_ICONS = {
   GMB:       GMBIcon,
 }
 
+// Current page, without the /es prefix or a trailing slash ("/how-we-work").
+// Used to mark the active nav link.
+function currentPath() {
+  if (typeof window === "undefined") return "/"
+  const path = window.location.pathname.replace(/^\/es(?=\/|$)/, "").replace(/\/+$/, "")
+  return path || "/"
+}
+
 // ─── Component ─────────────────────────────────────────────────────────────
 function Navbar({ logoUrl, homeUrl = "/" }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [lang, setLang] = useState("EN")
-
-  // Topbar disappears when user scrolls past its height (~40px).
-  // We use 8px as the trigger to give it a slight bit of resilience.
+  const activePath = currentPath()
+  // `scrolled` only drives the navbar shadow: true once the topbar (40px)
+  // has scrolled out of view and the navbar is stuck to the top.
+  // It must NOT change layout — collapsing the topbar on scroll changed the
+  // page height above the content, which moved scrollY back under the
+  // threshold and made the navbar bounce on slow scrolls.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -122,21 +136,15 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
     return () => document.removeEventListener("keydown", onKey)
   }, [])
 
-  const setLanguage = (next) => setLang(next)
-
   return (
     <>
-      {/* ═══ TOPBAR — Midnight Logic, disappears on scroll
+      {/* ═══ TOPBAR — Midnight Logic
             On mobile: only social icons (centered).
             On desktop (lg+): email + phone (left) + geotag (center) + social icons (right).
-            Lives outside the sticky element so it scrolls away naturally. ═══ */}
-      <div
-        className={`block bg-[var(--color-midnight-logic)] text-white overflow-hidden transition-all duration-300 ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
-        }`}
-        aria-hidden={scrolled}
-      >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            Lives outside the sticky element, so it simply scrolls away with
+            the page (no collapse animation — see the scroll effect above). ═══ */}
+      <div className="block bg-[var(--color-midnight-logic)] text-white">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center lg:grid lg:grid-cols-3 lg:items-center h-10 text-[12px]">
 
             {/* LEFT: email + phone — DESKTOP ONLY */}
@@ -195,16 +203,19 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
 
 
       {/* ═══ NAVBAR — white, sticky always ═══ */}
+      {/* viewTransitionName keeps the navbar still while the page content
+          cross-fades between pages (see "Page transitions" in index.css). */}
       <div
-        className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
-          scrolled ? "shadow-[0_1px_0_0_rgba(26,28,41,0.08)]" : ""
+        className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_1px_0_0_rgba(26,28,41,0.06),0_8px_24px_-12px_rgba(26,28,41,0.18)]" : ""
         }`}
+        style={{ viewTransitionName: "site-navbar" }}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="max-w-site mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20 lg:h-24">
 
             {/* Logo */}
-            <a href={homeUrl} className="shrink-0">
+            <a href={LANG === "es" ? localizeUrl("/") : homeUrl} className="shrink-0">
               {logoUrl ? (
                 <img
                   src={logoUrl}
@@ -218,54 +229,30 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
               )}
             </a>
 
-            {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-9">
+            {/* Desktop nav — from xl (1280px): below that the six links + CTA
+                don't fit (the Spanish labels are longer), so the hamburger
+                menu takes over. */}
+            <nav className="hidden xl:flex items-center gap-6 2xl:gap-9">
               {NAV_ITEMS.map(({ label, href }) => (
                 <a
                   key={label}
-                  href={href}
-                  className="text-[13px] font-body font-medium uppercase tracking-[0.05em] text-[var(--color-midnight-logic)] hover:text-[var(--color-growth-signal)] transition-colors duration-200"
+                  href={localizeUrl(href)}
+                  aria-current={activePath === href ? "page" : undefined}
+                  className="nav-link whitespace-nowrap text-[13px] font-body font-medium uppercase tracking-[0.05em] text-[var(--color-midnight-logic)] hover:text-[var(--color-growth-signal)] transition-colors duration-200"
                 >
-                  {label}
+                  {t(label)}
                 </a>
               ))}
             </nav>
 
-            {/* Right cluster: lang toggle + CTA */}
-            <div className="hidden lg:flex items-center gap-6">
-              <div className="flex items-center text-[13px] font-medium select-none uppercase tracking-[0.05em]">
-                <button
-                  type="button"
-                  onClick={() => setLanguage("EN")}
-                  className={`transition-colors duration-150 ${
-                    lang === "EN"
-                      ? "text-[var(--color-midnight-logic)]"
-                      : "text-[rgba(26,28,41,0.4)] hover:text-[var(--color-midnight-logic)]"
-                  }`}
-                  aria-label="Switch to English"
-                >
-                  EN
-                </button>
-                <span className="text-[rgba(26,28,41,0.2)] mx-1.5">/</span>
-                <button
-                  type="button"
-                  onClick={() => setLanguage("ES")}
-                  className={`transition-colors duration-150 ${
-                    lang === "ES"
-                      ? "text-[var(--color-midnight-logic)]"
-                      : "text-[rgba(26,28,41,0.4)] hover:text-[var(--color-midnight-logic)]"
-                  }`}
-                  aria-label="Switch to Spanish"
-                >
-                  ES
-                </button>
-              </div>
+            {/* Right cluster: CTA */}
+            <div className="hidden xl:flex items-center gap-5 2xl:gap-6">
 
               <a
-                href="/contact"
-                className="group inline-flex items-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-5 py-2.5 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
+                href={localizeUrl("/contact")}
+                className="cta-primary group inline-flex items-center gap-2 whitespace-nowrap bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-5 py-2.5 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em] hover:brightness-95 transition-all duration-200"
               >
-                BUILD MY GROWTH PLAN
+                {t("BUILD MY GROWTH PLAN")}
                 <span className="transform transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight />
                 </span>
@@ -274,9 +261,9 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
 
             {/* Mobile hamburger */}
             <button
-              className="lg:hidden p-2 text-[var(--color-midnight-logic)]"
+              className="xl:hidden p-2 text-[var(--color-midnight-logic)]"
               onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Toggle menu"
+              aria-label={t("Toggle menu")}
               aria-expanded={mobileOpen}
             >
               <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -298,23 +285,26 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
 
           {/* Mobile menu */}
           <div
-            className={`lg:hidden overflow-hidden transition-all duration-300 ${
+            data-open={mobileOpen}
+            className={`xl:hidden overflow-hidden transition-all duration-300 ${
               mobileOpen ? "max-h-[600px] pb-6" : "max-h-0"
             }`}
           >
             <nav className="flex flex-col pt-3 border-t border-[rgba(26,28,41,0.1)]">
-              {NAV_ITEMS.map(({ label, href }) => (
+              {NAV_ITEMS.map(({ label, href }, i) => (
                 <a
                   key={label}
-                  href={href}
-                  className="px-2 py-3 text-[13px] uppercase tracking-[0.05em] text-[var(--color-midnight-logic)] font-body font-medium hover:text-[var(--color-growth-signal)] transition-colors duration-150"
+                  href={localizeUrl(href)}
+                  aria-current={activePath === href ? "page" : undefined}
+                  style={{ "--i": i }}
+                  className="mobile-item px-2 py-3 aria-[current=page]:text-[var(--color-growth-signal)] text-[13px] uppercase tracking-[0.05em] text-[var(--color-midnight-logic)] font-body font-medium hover:text-[var(--color-growth-signal)] transition-colors duration-150"
                 >
-                  {label}
+                  {t(label)}
                 </a>
               ))}
 
               {/* Mobile contact links (visible only when menu is open) */}
-              <div className="mt-4 pt-4 px-2 border-t border-[rgba(26,28,41,0.1)] space-y-3">
+              <div className="mobile-item mt-4 pt-4 px-2 border-t border-[rgba(26,28,41,0.1)] space-y-3" style={{ "--i": NAV_ITEMS.length }}>
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[var(--color-midnight-logic)] hover:text-[var(--color-growth-signal)]">
                   <MapPinIcon /> {GEOTAG_LABEL}
                 </a>
@@ -326,18 +316,12 @@ function Navbar({ logoUrl, homeUrl = "/" }) {
                 </a>
               </div>
 
-              {/* Mobile lang toggle */}
-              <div className="flex items-center gap-3 mt-4 px-2 text-[13px] font-medium uppercase tracking-[0.05em]">
-                <button onClick={() => setLanguage("EN")} className={lang === "EN" ? "text-[var(--color-midnight-logic)]" : "text-[rgba(26,28,41,0.4)]"}>EN</button>
-                <span className="text-[rgba(26,28,41,0.2)]">/</span>
-                <button onClick={() => setLanguage("ES")} className={lang === "ES" ? "text-[var(--color-midnight-logic)]" : "text-[rgba(26,28,41,0.4)]"}>ES</button>
-              </div>
-
               <a
-                href="/contact"
-                className="mt-4 mx-2 inline-flex items-center justify-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-5 py-3 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em]"
+                href={localizeUrl("/contact")}
+                style={{ "--i": NAV_ITEMS.length + 1 }}
+                className="mobile-item cta-primary mt-4 mx-2 inline-flex items-center justify-center gap-2 bg-[var(--color-growth-signal)] text-[var(--color-midnight-logic)] px-5 py-3 rounded-sm font-body font-medium text-[13px] uppercase tracking-[0.05em]"
               >
-                BUILD MY GROWTH PLAN
+                {t("BUILD MY GROWTH PLAN")}
                 <ArrowRight />
               </a>
             </nav>
