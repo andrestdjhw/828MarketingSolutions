@@ -301,6 +301,9 @@ function ContactForm() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState("idle") // idle | submitting | success | error
   const [errorMsg, setErrorMsg] = useState("")
+  // True when the honeypot caught a bot: we still show the success screen
+  // (so the bot thinks it worked) but without the GTM success hook.
+  const [botTrapped, setBotTrapped] = useState(false)
 
   const update = (key, value) => {
     setForm((f) => ({ ...f, [key]: value }))
@@ -360,6 +363,7 @@ function ContactForm() {
 
     // Honeypot trap - silently "succeed" so the bot thinks it worked
     if (form.website_url_backup) {
+      setBotTrapped(true)
       setStatus("success")
       return
     }
@@ -500,9 +504,15 @@ function ContactForm() {
   }
 
   // ─── Success state ────────────────────────────────────────────────
+  // `gtm-form-success` / `gtm-form-error`: stable hooks for Google Tag Manager
+  // "Element Visibility" triggers (same IDs as the other 828-built sites).
+  // Don't rename them without updating the GTM container. Only one form is
+  // rendered per page (Home, Contact), so the IDs stay unique.
+  // No success ID for honeypot submissions, so bots never count as leads in
+  // GTM (the Meta Lead event already skips them).
   if (status === "success") {
     return (
-      <div className="bg-white border border-[var(--color-growth-signal)] rounded-md p-8 lg:p-10 shadow-[0_12px_32px_-8px_rgba(26,28,41,0.15)]">
+      <div id={botTrapped ? undefined : "gtm-form-success"} className="bg-white border border-[var(--color-growth-signal)] rounded-md p-8 lg:p-10 shadow-[0_12px_32px_-8px_rgba(26,28,41,0.15)]">
         <div className="flex items-center justify-center w-12 h-12 rounded-full bg-[var(--color-growth-signal)]/15 mb-5">
           <svg className="w-6 h-6 text-[var(--color-growth-signal)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12" />
@@ -768,7 +778,7 @@ function ContactForm() {
 
       {/* Error banner (server errors) */}
       {status === "error" && errorMsg && (
-        <div className="mt-4 px-4 py-3 bg-red-50 border border-red-200 rounded-sm">
+        <div id="gtm-form-error" className="mt-4 px-4 py-3 bg-red-50 border border-red-200 rounded-sm">
           <p className="text-[12px] text-red-700 font-medium leading-snug">{errorMsg}</p>
         </div>
       )}
