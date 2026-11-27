@@ -33,9 +33,26 @@ export function tx(text, slots) {
 
 // Root-relative internal path → same path in the current language.
 //   localizeUrl("/contact") → "/contact" (EN) or "/es/contact" (ES)
+// Pages whose Spanish URL uses a Spanish slug (mirrors eight28_es_slugs() in inc/i18n.php).
+const ES_SLUGS = { "fractional-cmo": "director-de-marketing-fraccional" }
+
+function swapSlug(path, toEs) {
+  for (const [en, es] of Object.entries(ES_SLUGS)) {
+    const from = toEs ? en : es
+    const to = toEs ? es : en
+    if (path === `/${from}` || path.startsWith(`/${from}/`) || path.startsWith(`/${from}?`)) return `/${to}${path.slice(from.length + 1)}`
+  }
+  return path
+}
+
+// Spanish path → the English path it stands for (marks the active nav link).
+export function englishPath(path) {
+  return swapSlug(path, false)
+}
+
 export function localizeUrl(href) {
   if (LANG !== "es" || typeof href !== "string" || !href.startsWith("/") || href.startsWith("//")) return href
-  return `${config.base || ""}/es${href}`
+  return `${config.base || ""}/es${swapSlug(href, true)}`
 }
 
 // The current page in the other language (keeps the query string).

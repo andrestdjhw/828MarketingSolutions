@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import { LANG, t, localizeUrl } from "../i18n"
+import { LANG, t, localizeUrl, englishPath } from "../i18n"
 
 /* ═══════════════════════════════════════════════════════════════════════════
    828 NAVBAR v2-Final — per brief Section 5.2 + Daniel's topbar override
@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "How We Work", href: "/how-we-work" },
+  { label: "Fractional CMO", href: "/fractional-cmo" },
   { label: "Industries",  href: "/industries" },
   { label: "About",       href: "/about" },
   { label: "Contact",     href: "/contact" },
@@ -110,7 +111,7 @@ const SOCIAL_ICONS = {
 function currentPath() {
   if (typeof window === "undefined") return "/"
   const path = window.location.pathname.replace(/^\/es(?=\/|$)/, "").replace(/\/+$/, "")
-  return path || "/"
+  return englishPath(path || "/")
 }
 
 // ─── Component ─────────────────────────────────────────────────────────────

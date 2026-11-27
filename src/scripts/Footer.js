@@ -67,6 +67,7 @@ const BBBAccreditedBadge = () => (
 const NAV_ITEMS = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "How We Work", href: "/how-we-work" },
+  { label: "Fractional CMO", href: "/fractional-cmo" },
   { label: "Industries",  href: "/industries" },
   { label: "About",       href: "/about" },
   { label: "Contact",     href: "/contact" },
@@ -152,8 +153,8 @@ function Footer({ logoUrl, bgUrl }) {
 
             <address className="not-italic space-y-3">
               <p className="text-sm text-white/85 leading-relaxed">
-                4 Venture, Suite 240<br />
-                Irvine, CA 92656
+                4 Venture, Suite 125<br />
+                Irvine, CA 92618
               </p>
 
               <a

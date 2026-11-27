@@ -42,12 +42,44 @@ function eight28_detect_lang() {
     $GLOBALS['eight28_lang'] = 'es';
     $rest = substr($uri, strlen($prefix));
     if ($rest === '' || $rest[0] === '?') $rest = '/' . $rest;
+    // /es/fractional-cmo/ → the page has a Spanish URL; send visitors there (see template_redirect below).
+    if (eight28_slug_swap($rest, true) !== $rest) $GLOBALS['eight28_es_redirect'] = $home_path . '/es' . eight28_slug_swap($rest, true);
+    // /es/director-de-marketing-fraccional/ → WordPress resolves the English page.
+    $rest = eight28_slug_swap($rest, false);
     $_SERVER['REQUEST_URI'] = $home_path . $rest;
   }
 
   $GLOBALS['eight28_path'] = substr($_SERVER['REQUEST_URI'], strlen($home_path)) ?: '/';
 }
 eight28_detect_lang();
+
+// ─── Spanish slugs ──────────────────────────────────────────────────────────
+// Pages whose Spanish URL is not just /es + the English path (EN slug => ES slug).
+//   /fractional-cmo/ ⇄ /es/director-de-marketing-fraccional/
+function eight28_es_slugs() {
+  return array(
+    'fractional-cmo' => 'director-de-marketing-fraccional',
+  );
+}
+
+// Swap the first path segment between its English and Spanish slug.
+function eight28_slug_swap($path, $to_es) {
+  foreach (eight28_es_slugs() as $en => $es) {
+    $from = $to_es ? $en : $es;
+    $to   = $to_es ? $es : $en;
+    if (preg_match('#^/' . preg_quote($from, '#') . '(?=/|\?|$)#', $path)) {
+      return '/' . $to . substr($path, strlen($from) + 1);
+    }
+  }
+  return $path;
+}
+
+add_action('template_redirect', function () {
+  if (!empty($GLOBALS['eight28_es_redirect'])) {
+    wp_safe_redirect($GLOBALS['eight28_es_redirect'], 301);
+    exit;
+  }
+}, 1);
 
 function eight28_lang() {
   return $GLOBALS['eight28_lang'] ?? 'en';
@@ -66,7 +98,7 @@ function eight28_url($path) {
   if (!is_string($path) || $path === '' || $path[0] !== '/' || strpos($path, '//') === 0) return $path;
 
   $home_path = rtrim((string) wp_parse_url(home_url('/'), PHP_URL_PATH), '/');
-  return $home_path . '/es' . $path;
+  return $home_path . '/es' . eight28_slug_swap($path, true);
 }
 
 // Absolute URL on this site → Spanish version (used for canonical/redirects).
@@ -75,7 +107,7 @@ function eight28_localize_absolute($url) {
   if (strpos($url, $home) !== 0) return $url;
   $rest = substr($url, strlen($home));
   if ($rest === '' || $rest[0] === '?') $rest = '/' . $rest;
-  return $home . '/es' . $rest;
+  return $home . '/es' . eight28_slug_swap($rest, true);
 }
 
 // The current page in a given language. Keeps the query string so UTMs and
@@ -83,7 +115,7 @@ function eight28_localize_absolute($url) {
 function eight28_switch_url($lang, $keep_query = true) {
   $path = $GLOBALS['eight28_path'] ?? '/';
   if (!$keep_query) $path = strtok($path, '?') ?: '/';
-  return home_url($lang === 'es' ? '/es' . $path : $path);
+  return home_url($lang === 'es' ? '/es' . eight28_slug_swap($path, true) : $path);
 }
 
 // ─── Translation ────────────────────────────────────────────────────────────

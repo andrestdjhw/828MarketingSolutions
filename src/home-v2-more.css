@@ -1,0 +1,133 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   828 · Home v2 — pass 2: more character per section + varied backgrounds.
+   Same scope and rules as src/home-v2.css (main.v2 only, visual only).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Hero: node network, compact form, radar, stat cards ─────────────────── */
+.hx-net, .hx-stars { position: absolute; inset: 0; pointer-events: none; }
+.hx-hero .hx-stats { border-top: 0 !important; gap: .75rem !important; padding-top: 0 !important; }
+.hx-hero .hx-stats > div { padding: 1rem 1rem 1.1rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: border-color .4s, transform .5s var(--hx-ease); }
+.hx-hero .hx-stats > div:hover { border-color: rgba(163,203,55,.6); transform: translateY(-4px); }
+.hx-hero .hx-stats > div::before { top: 0; }
+
+/* Radar behind the form */
+.hx-radar { position: absolute; inset: -9% -7%; z-index: -1; pointer-events: none; }
+.hx-radar i { position: absolute; inset: 0; border: 1px solid rgba(163,203,55,.35); opacity: 0; animation: hx-radar 6s ease-out infinite; }
+.hx-radar i:nth-child(2) { animation-delay: 2s; }
+.hx-radar i:nth-child(3) { animation-delay: 4s; }
+@keyframes hx-radar { 0% { transform: scale(.7); opacity: .9; } 100% { transform: scale(1.12); opacity: 0; } }
+.hx-radar b { position: absolute; inset: 8%; background: conic-gradient(from 0deg, rgba(163,203,55,.22), transparent 25%); -webkit-mask: radial-gradient(closest-side, transparent 30%, #000 31%, #000 99%, transparent 100%); mask: radial-gradient(closest-side, transparent 30%, #000 31%, #000 99%, transparent 100%); animation: hx-spin 7s linear infinite; }
+@keyframes hx-spin { to { transform: rotate(360deg); } }
+
+/* Compact form (visual only: same fields, same behaviour) */
+.hx-formframe form { padding: 1.1rem 1.25rem 1.25rem !important; }
+.hx-formframe form > p:first-of-type { font-size: 12px !important; margin-bottom: .8rem !important; }
+.hx-formframe form label.block { font-size: 9.5px !important; margin-bottom: 3px !important; }
+.hx-formframe form input:not([type="checkbox"]), .hx-formframe form select, .hx-formframe form textarea { padding-top: .4rem !important; padding-bottom: .4rem !important; font-size: 12.5px !important; }
+.hx-formframe form textarea { height: 58px !important; min-height: 0 !important; }
+.hx-formframe form .gap-y-3 { row-gap: .55rem !important; }
+.hx-formframe form .grid.grid-cols-1.gap-1\.5 { grid-template-columns: 1fr 1fr; gap: .35rem !important; }
+.hx-formframe form .grid.gap-1\.5 > label { padding: .35rem .55rem !important; }
+.hx-formframe form .grid.gap-1\.5 > label > span:last-child { font-size: 12px !important; }
+@media (max-width: 479px) { .hx-formframe form .grid.grid-cols-1.gap-1\.5 { grid-template-columns: 1fr; } }
+
+/* ─── Symptoms: a live mini-chart on top of each card ─────────────────────── */
+.hx-sym__screen { position: relative; height: 128px; margin: -2rem -1.75rem 1.6rem; padding: 30px 18px 12px; background: var(--hx-ink); overflow: hidden; }
+.hx-sym__screen::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 100% 22px; pointer-events: none; }
+.hx-sym__scr-top { position: absolute; left: 14px; top: 11px; display: flex; gap: 5px; }
+.hx-sym__scr-top i { width: 6px; height: 6px; background: rgba(255,255,255,.22); }
+.hx-sym__scr-top i:first-child { background: var(--hx-lime); }
+.hx-sym__screen svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+.hx-sym__top { margin-bottom: 1.25rem; }
+/* 01 · calls falling */
+.hx-ch-bars rect { fill: rgba(255,255,255,.2); transform-box: fill-box; transform-origin: bottom; }
+.hx-ch-bars rect.is-last { fill: var(--hx-lime); }
+.hx-sym__screen .hx-ch-line { fill: none; stroke: var(--hx-lime); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hx-sym.in .hx-ch-bars rect { animation: hx-bar-loop 7s var(--hx-ease) infinite both; }
+.hx-sym.in .hx-ch-bars rect:nth-child(2) { animation-delay: .08s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(3) { animation-delay: .16s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(4) { animation-delay: .24s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(5) { animation-delay: .32s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(6) { animation-delay: .40s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(7) { animation-delay: .48s; }
+.hx-sym.in .hx-ch-bars rect:nth-child(8) { animation-delay: .56s; }
+@keyframes hx-bar-loop { 0% { transform: scaleY(0); } 15%, 88% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+.hx-sym.in .hx-ch-line { animation: hx-draw-loop 7s var(--hx-ease-io) .6s infinite both; }
+@keyframes hx-draw-loop { 0% { stroke-dashoffset: 1; opacity: 1; } 30%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+/* 02 · you, lost in the pack */
+.hx-ch-pack path { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hx-ch-you { fill: none; stroke: var(--hx-lime); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.hx-ch-dot { fill: var(--hx-lime); }
+.hx-sym.in .hx-ch-pack path { animation: hx-draw-loop 7s var(--hx-ease-io) infinite both; }
+.hx-sym.in .hx-ch-pack path:nth-child(2) { animation-delay: .15s; }
+.hx-sym.in .hx-ch-pack path:nth-child(3) { animation-delay: .3s; }
+.hx-sym.in .hx-ch-pack path:nth-child(4) { animation-delay: .45s; }
+.hx-sym.in .hx-ch-you { animation: hx-draw-loop 7s var(--hx-ease-io) .7s infinite both; }
+.hx-sym.in .hx-ch-dot { transform-box: fill-box; transform-origin: center; animation: hx-dot 7s ease .7s infinite both; }
+@keyframes hx-dot { 0%, 25% { opacity: 0; transform: scale(0); } 32% { opacity: 1; transform: scale(1.6); } 40%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+/* 03 · growth hits the ceiling */
+.hx-ch-ceil { fill: none; stroke: rgba(255,255,255,.55); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.hx-ch-area { fill: rgba(163,203,55,.14); }
+.hx-ch-hit { fill: #fff; opacity: 0; }
+.hx-static .hx-ch-hit { opacity: .9; }
+.hx-sym.in .hx-ch-hit { transform-box: fill-box; transform-origin: center; animation: hx-hit 7s ease .3s infinite both; }
+@keyframes hx-hit { 0%, 22% { opacity: 0; transform: scale(0); } 26% { opacity: 1; transform: scale(2.2); } 34%, 85% { opacity: .9; transform: scale(1); } 100% { opacity: 0; } }
+.hx-sym.in .hx-ch-ceil { animation: hx-ceil 7s ease .3s infinite both; }
+@keyframes hx-ceil { 0%, 22% { stroke: rgba(255,255,255,.4); } 26%, 40% { stroke: var(--hx-lime); } 60%, 100% { stroke: rgba(255,255,255,.4); } }
+
+/* ─── Industries: the original image, less dimmed (lime glow shows) ──────── */
+.hx-ind > img { filter: saturate(1.15); }
+.hx-ind > img + div { opacity: .72; }
+
+/* ─── POV: moving gradient mesh, data lines and a giant "visibility" ──────── */
+.v2 .hx-pov { background: #0a2c48; }
+.hx-mesh { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hx-mesh i { position: absolute; border-radius: 50% !important; filter: blur(10px); }
+.hx-mesh i:nth-child(1) { width: 62vw; height: 62vw; left: -18%; top: -45%; background: radial-gradient(circle, rgba(163,203,55,.28), transparent 62%); animation: hx-blob-a 16s ease-in-out infinite alternate; }
+.hx-mesh i:nth-child(2) { width: 70vw; height: 70vw; right: -25%; bottom: -55%; background: radial-gradient(circle, rgba(36,124,190,.55), transparent 62%); animation: hx-blob-b 20s ease-in-out infinite alternate; }
+.hx-mesh i:nth-child(3) { width: 40vw; height: 40vw; left: 35%; top: 20%; background: radial-gradient(circle, rgba(26,28,41,.65), transparent 65%); animation: hx-blob-a 24s ease-in-out infinite alternate-reverse; }
+@keyframes hx-blob-a { to { transform: translate3d(12%, 18%, 0) scale(1.12); } }
+@keyframes hx-blob-b { to { transform: translate3d(-14%, -10%, 0) scale(.9); } }
+.hx-pov__lines { position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 30px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%, #000 70%, transparent); mask-image: linear-gradient(90deg, transparent, #000 40%, #000 70%, transparent); }
+.hx-bigword { position: absolute; left: 0; right: 0; bottom: 4%; overflow: hidden; pointer-events: none; }
+.hx-bigword__track { display: flex; align-items: center; gap: 3rem; width: max-content; animation: hx-marquee 70s linear infinite; }
+.hx-bigword span { font: 700 clamp(5.5rem, 13vw, 12rem)/1 var(--font-display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.13); }
+.hx-bigword i { width: 22px; height: 22px; flex: none; background: rgba(163,203,55,.4); transform: rotate(45deg); }
+
+/* Report: the location chip sits under the sheet, never on the checks */
+.hx-report .hx-float--b { bottom: -1.35rem; right: auto; left: 12%; }
+.hx-report .hx-float--a { top: 40%; left: -2.25rem; }
+@media (max-width: 639px) { .hx-report .hx-float--a { left: -.25rem; } }
+
+/* ─── Authority: constellation + network from 828 to each referent ───────── */
+.hx-network { position: relative; height: 150px; margin: -1rem 0 0; display: none; }
+@media (min-width: 768px) { .hx-network { display: block; } }
+.hx-network svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hx-nl { fill: none; stroke: rgba(163,203,55,.45); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke .4s; }
+.hx-motion .hx-network .hx-nl:not(.hx-nl--run) { stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--hx-ease-io) .5s, stroke .4s; }
+.hx-motion .hx-network.in .hx-nl:not(.hx-nl--run) { stroke-dashoffset: 0; }
+.hx-nl--run { stroke: var(--hx-lime); stroke-width: 3; stroke-dasharray: .1 .9; stroke-dashoffset: 1; opacity: 0; }
+.hx-network.in .hx-nl--run { opacity: 1; animation: hx-run 2.8s linear 1.6s infinite; }
+.hx-network.in .hx-nl--run:nth-of-type(5) { animation-delay: 1.9s; }
+.hx-network.in .hx-nl--run:nth-of-type(6) { animation-delay: 2.2s; }
+.hx-authsec:has(.hx-auth__card:nth-child(1):hover) .hx-nl--1,
+.hx-authsec:has(.hx-auth__card:nth-child(2):hover) .hx-nl--2,
+.hx-authsec:has(.hx-auth__card:nth-child(3):hover) .hx-nl--3 { stroke: var(--hx-lime); }
+.hx-network__hub { position: absolute; left: 50%; top: -34px; width: 72px; height: 72px; margin-left: -36px; display: flex; align-items: center; justify-content: center; background: var(--hx-lime); color: var(--hx-ink); box-shadow: 0 0 0 8px rgba(163,203,55,.15), 0 0 60px rgba(163,203,55,.45); }
+.hx-network__hub .brand-mark { width: 44px; }
+.hx-network__ring { position: absolute; inset: -1px; border: 1px solid var(--hx-lime); animation: hx-ring 2.4s ease-out infinite; }
+
+/* ─── Final CTA: brand look & feel photo + ringing phone ─────────────────── */
+.hx-pattern--look { opacity: .6; background-position: center 40%; }
+.hx-final .hx-final__shade { background: linear-gradient(90deg, rgba(26,28,41,.92), rgba(26,28,41,.7) 50%, rgba(26,28,41,.88)); }
+.hx-phone { position: relative; width: 64px; height: 64px; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; background: var(--hx-lime); color: var(--hx-ink); }
+.hx-phone svg { width: 28px; height: 28px; position: relative; z-index: 1; animation: hx-buzz 3s ease-in-out infinite; }
+.hx-phone i { position: absolute; inset: 0; border: 1px solid var(--hx-lime); animation: hx-ring 2.4s ease-out infinite; }
+.hx-phone i:nth-child(2) { animation-delay: .8s; }
+.hx-phone i:nth-child(3) { animation-delay: 1.6s; }
+
+/* Reduced motion for pass 2 */
+@media (prefers-reduced-motion: reduce) {
+  .hx-radar, .hx-net, .hx-stars, .hx-nl--run, .hx-phone i { display: none; }
+  .hx-mesh i, .hx-bigword__track, .hx-network__ring, .hx-phone svg, .hx-sym__screen * { animation: none !important; }
+}

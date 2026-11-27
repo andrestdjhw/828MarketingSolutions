@@ -572,4 +572,17 @@ return [
   'Let\'s build something' => 'Construyamos algo',
   'that scales.' => 'que crezca contigo.',
   'Schedule a Consultation' => 'Agenda una consulta',
+
+  // ── Home v2 + Fractional CMO (Daniel's note) — APPROVED copy (Manuel,
+  //    2026-11-06), word for word. Voice is "usted" in this copy on purpose.
+  'Accountability' => 'Rendición de cuentas',
+  'Every piece of work answers to the plan.' => 'Cada trabajo responde al plan.',
+  '<strong>One plan.</strong> Everything we do traces back to what the Report found. If it doesn\'t, we don\'t do it.' => '<strong>Un solo plan.</strong> Todo lo que hacemos parte de lo que encontró el Informe. Si no, no lo hacemos.',
+  '<strong>Honest measurement.</strong> If something isn\'t measured yet, we tell you. It never shows up as a zero, or as a win.' => '<strong>Medición honesta.</strong> Si algo todavía no se mide, se lo decimos. Nunca aparece como cero, ni como un logro.',
+  '<strong>What we build is yours:</strong> website, domain, logins, ad accounts.' => '<strong>Lo que construimos es suyo:</strong> sitio web, dominio, accesos y cuentas de anuncios.',
+  'Need someone in the marketing seat?' => '¿Necesita a alguien en el puesto de marketing?',
+  'If your business has outgrown "someone handles our marketing," but a full-time marketing executive doesn\'t make sense yet, Manuel Luna can serve as your fractional CMO. He owns the plan, keeps your team and vendors on it, and answers to you. It starts the same way: with the Report.' => 'Si su negocio ya superó la etapa de "alguien nos ayuda con el marketing", pero un ejecutivo de marketing de tiempo completo todavía no tiene sentido, Manuel Luna puede ser su director de marketing fraccional. Es dueño del plan, mantiene a su equipo y a sus proveedores enfocados en él, y le responde a usted. Empieza igual: con el Informe.',
+  'How our fractional CMO works' => 'Cómo trabaja nuestro director de marketing fraccional',
+  // Also translates the page title from the database (Pages → Fractional CMO).
+  'Fractional CMO' => 'Director de Marketing Fraccional',
 ];

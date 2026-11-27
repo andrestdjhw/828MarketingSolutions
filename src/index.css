@@ -1,4 +1,17 @@
 @import "tailwindcss";
+/* v2 visual system (scoped to main.v2): home first, shared by the inner pages. */
+@import "./home-v2.css";
+@import "./home-v2-more.css";
+/* v2 inner pages: How We Work, About, Case Studies. */
+@import "./pages-v2.css";
+@import "./pages-v2-more.css";
+@import "./pages-v3.css";
+@import "./pages-v4.css";
+@import "./pages-v5.css";
+@import "./pages-v6.css";
+@import "./landing-v2.css";
+/* Navbar + footer polish (every page, CSS only). */
+@import "./chrome-v2.css";
 @plugin "@tailwindcss/typography";
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -26,10 +39,12 @@
    so we walk one level up: ../fonts/
    ─────────────────────────────────────────────────────────────────────── */
 
+/* Display font (brand book: Helvetica). The original rules pointed to
+   Helvetica-Regular/Bold files that were never shipped (404), so Windows fell
+   back to Arial. They now load the Helvetica Neue files already in /fonts. */
 @font-face {
   font-family: "Helvetica";
-  src: url("../fonts/Helvetica-Regular.woff2") format("woff2"),
-       url("../fonts/Helvetica-Regular.ttf")   format("truetype");
+  src: url("../fonts/HelveticaNeue_0.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -37,10 +52,25 @@
 
 @font-face {
   font-family: "Helvetica";
-  src: url("../fonts/Helvetica-Bold.woff2") format("woff2"),
-       url("../fonts/Helvetica-Bold.ttf")   format("truetype");
+  src: url("../fonts/HelveticaNeueItalic_0.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: url("../fonts/HelveticaNeueBold_0.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvetica";
+  src: url("../fonts/HelveticaNeueBoldItalic_0.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
   font-display: swap;
 }
 

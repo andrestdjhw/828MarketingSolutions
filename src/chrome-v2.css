@@ -1,0 +1,91 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   828 · Site chrome v2 — navbar + footer polish (every page).
+   CSS only: the React Navbar/Footer components (src/scripts/Navbar.js,
+   Footer.js) are not modified or rebuilt. Same links, same text.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Top contact bar: lime signal line ─────────────────────────────────── */
+#render-navbar-here > div:first-child { position: relative; }
+#render-navbar-here > div:first-child::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, var(--color-growth-signal) 50%, transparent 100%) -100% 0 / 40% 100% no-repeat;
+  animation: chrome-signal 6s ease-in-out infinite;
+}
+@keyframes chrome-signal { 0% { background-position: -60% 0; } 100% { background-position: 160% 0; } }
+
+/* ─── Sticky navbar: compacts when scrolled, reading progress bar ───────── */
+#render-navbar-here > div:nth-child(2) { position: sticky; }
+#render-navbar-here > div:nth-child(2) > div > div:first-child { transition: height .35s cubic-bezier(.22, 1, .36, 1); }
+#render-navbar-here > div:nth-child(2) img { transition: height .35s cubic-bezier(.22, 1, .36, 1); }
+@media (min-width: 1024px) {
+  #render-navbar-here > div[class*="shadow-"] > div > div:first-child { height: 4.5rem; }
+  #render-navbar-here > div[class*="shadow-"] img { height: 2.5rem; }
+}
+#render-navbar-here > div:nth-child(2)::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; pointer-events: none;
+  background: var(--color-growth-signal); transform: scaleX(0); transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  #render-navbar-here > div:nth-child(2)::after { animation: chrome-progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes chrome-progress { to { transform: scaleX(1); } }
+
+/* Active link: a small lime square before the label */
+#render-navbar-here .nav-link[aria-current="page"]::before {
+  content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--color-growth-signal);
+}
+#render-navbar-here .nav-link { position: relative; }
+
+/* Square corners in the chrome */
+#render-navbar-here [class*="rounded"], #render-footer-here [class*="rounded"] { border-radius: 0 !important; }
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+#render-footer-here footer { isolation: isolate; }
+/* Giant outlined 828 behind the columns */
+#render-footer-here footer::after {
+  content: "828"; position: absolute; right: -2vw; bottom: -4vw; z-index: 0; pointer-events: none;
+  font: 700 clamp(12rem, 30vw, 28rem)/.8 var(--font-display); letter-spacing: -.06em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07);
+  animation: chrome-float 14s ease-in-out infinite;
+}
+@keyframes chrome-float { 50% { transform: translate3d(-1.5%, -3%, 0); } }
+#render-footer-here footer > div.relative { z-index: 1; }
+
+/* Column titles get a lime tick */
+#render-footer-here footer h3.eyebrow { display: flex; align-items: center; gap: .6rem; }
+#render-footer-here footer h3.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--color-growth-signal); flex: none; }
+
+/* Links: an arrow slides in on hover */
+#render-footer-here footer ul a {
+  position: relative; display: inline-flex; align-items: center; transition: color .2s, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+#render-footer-here footer ul a::before {
+  content: ""; width: 0; height: 1px; margin-right: 0; background: var(--color-growth-signal);
+  transition: width .35s cubic-bezier(.22, 1, .36, 1), margin-right .35s cubic-bezier(.22, 1, .36, 1);
+}
+#render-footer-here footer ul a:hover::before { width: 14px; margin-right: 8px; }
+
+/* Social icons: square tiles that fill lime */
+#render-footer-here footer a.w-9.h-9 { transition: background .25s, color .25s, border-color .25s, transform .35s cubic-bezier(.22, 1, .36, 1); }
+#render-footer-here footer a.w-9.h-9:hover { background: var(--color-growth-signal); color: var(--color-midnight-logic) !important; border-color: var(--color-growth-signal); transform: translateY(-3px); }
+
+/* Divider: a light runs along the lime rule */
+#render-footer-here footer .gs-divider { position: relative; overflow: hidden; }
+#render-footer-here footer .gs-divider::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 22%; left: -25%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent);
+  animation: chrome-run 5s ease-in-out infinite;
+}
+@keyframes chrome-run { 0% { left: -25%; } 60%, 100% { left: 110%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #render-navbar-here > div:first-child::after, #render-footer-here footer::after, #render-footer-here footer .gs-divider::after { animation: none; }
+}
+
+/* 7 nav links since the Fractional CMO page: between 1280 and 1439px the
+   Spanish labels run into the logo and the button, so tighten a little there. */
+@media (min-width: 1280px) and (max-width: 1439px) {
+  nav.xl\:flex .nav-link { font-size: 12px; letter-spacing: .03em; }
+  nav.xl\:flex.gap-6 { gap: 1.1rem; }
+  html[lang^="es"] a.cta-primary.whitespace-nowrap { padding-left: 1rem; padding-right: 1rem; font-size: 12px; }
+}

@@ -1,0 +1,126 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   828 · Spanish SEO landing pages, brand restyle (visual only).
+   Pages: /agencia-de-marketing-en-espanol/, /marketing-para-contratistas/,
+   /marketing-para-landscaping/, /marketing-para-restaurantes/.
+   Their text, links and the LeadConnector booking calendar live in each
+   page's content in WordPress (<main class="l828"> + its own <style>); this
+   file only restyles them. `main.l828 …` outranks their `.l828 …` rules, so
+   nothing in the pages themselves has to change.
+   Motion is CSS only (load-in + scroll-driven reveals), so it never waits
+   on delayed JS and simply doesn't run where unsupported.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Brand palette + fonts through their own variables */
+main.l828 {
+  --ink: #1A1C29; --ink2: #093D62; --acc: #A3CB37; --txt: #1A1C29; --mut: #6D7A8A;
+  font-family: var(--font-body);
+  background: #fff;
+}
+main.l828 h1, main.l828 h2, main.l828 h3, main.l828 summary, main.l828 .btn, main.l828 .kick, main.l828 .sticky a { font-family: var(--font-display); }
+main.l828 .wrap { max-width: 90rem; padding: 0 2rem; }
+@media (max-width: 639px) { main.l828 .wrap { padding: 0 1.25rem; } }
+
+/* ─── Hero ─────────────────────────────────────────────────────────────── */
+main.l828 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 7rem 0 5.5rem; background: var(--ink); }
+main.l828 .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg, rgba(26,28,41,.96) 0%, rgba(26,28,41,.82) 55%, rgba(9,61,98,.6) 100%), url("/wp-content/uploads/2026/05/828Estampado2-scaled.png") 70% 60% / cover no-repeat; animation: lp-drift 40s ease-in-out infinite alternate; }
+main.l828 .hero::after { content: ""; position: absolute; inset: 1.25rem; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(var(--acc), var(--acc)) left top / 22px 2px no-repeat, linear-gradient(var(--acc), var(--acc)) left top / 2px 22px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) right top / 22px 2px no-repeat, linear-gradient(var(--acc), var(--acc)) right top / 2px 22px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) left bottom / 22px 2px no-repeat, linear-gradient(var(--acc), var(--acc)) left bottom / 2px 22px no-repeat,
+    linear-gradient(var(--acc), var(--acc)) right bottom / 22px 2px no-repeat, linear-gradient(var(--acc), var(--acc)) right bottom / 2px 22px no-repeat; }
+@keyframes lp-drift { to { background-position: 0 0, 60% 50%; } }
+main.l828 .kick { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.5rem; padding: .5rem .85rem; font-size: 12px; letter-spacing: .16em; color: var(--acc); border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); }
+main.l828 .kick::before { content: ""; width: 8px; height: 8px; background: var(--acc); animation: lp-blink 2s ease-in-out infinite; }
+@keyframes lp-blink { 50% { opacity: .25; } }
+main.l828 h1 { max-width: 900px; font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.03em; }
+main.l828 .hero h1::after { content: ""; display: block; width: 64px; height: 2px; margin-top: 1.75rem; background: var(--acc); transform-origin: left; animation: lp-rule .9s cubic-bezier(.22,1,.36,1) .5s both; }
+@keyframes lp-rule { from { transform: scaleX(0); } }
+main.l828 .hero .sub { max-width: 46rem; font-size: clamp(1rem, 1.6vw, 1.2rem); opacity: 1; color: rgba(255,255,255,.82); }
+main.l828 .hero .kick, main.l828 .hero h1, main.l828 .hero .sub, main.l828 .hero .ctas, main.l828 .hero .trust { animation: lp-up .9s cubic-bezier(.22,1,.36,1) both; }
+main.l828 .hero h1 { animation-delay: .1s; } main.l828 .hero .sub { animation-delay: .22s; } main.l828 .hero .ctas { animation-delay: .34s; } main.l828 .hero .trust { animation-delay: .46s; }
+@keyframes lp-up { from { opacity: 0; transform: translateY(24px); } }
+main.l828 .trust { display: inline-block; margin-top: 2rem; padding: .7rem 1rem; font-size: 13px; opacity: 1; color: rgba(255,255,255,.78); border-left: 3px solid var(--acc); background: rgba(255,255,255,.04); }
+
+/* Buttons: square, lime with an offset shadow */
+main.l828 .btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 0; font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; transition: transform .25s, box-shadow .25s, background .2s, border-color .2s; }
+main.l828 .btn-a { color: var(--ink); background: var(--acc); box-shadow: 8px 8px 0 rgba(163,203,55,.25); }
+main.l828 .btn-a::after { content: "→"; transition: transform .25s; }
+main.l828 .btn-a:hover { transform: translate(-2px, -2px); box-shadow: 11px 11px 0 rgba(163,203,55,.32); }
+main.l828 .btn-a:hover::after { transform: translateX(3px); }
+main.l828 .btn-b { color: #fff; border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.04); }
+main.l828 .btn-b:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ─── Sections ─────────────────────────────────────────────────────────── */
+main.l828 section.s { position: relative; padding: 6rem 0; }
+main.l828 .alt { background: #F7F8FA; border-top: 1px solid rgba(26,28,41,.06); border-bottom: 1px solid rgba(26,28,41,.06); }
+main.l828 h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); font-weight: 700; line-height: 1.08; letter-spacing: -.025em; margin-bottom: 2.5rem; }
+main.l828 section.s:not(.book) h2::before { content: ""; display: block; width: 34px; height: 4px; margin-bottom: 1.25rem; background: var(--acc); }
+
+/* Pains: white cards with a red square ✕ */
+main.l828 .pains { gap: 1rem; }
+main.l828 .pains li { padding: 1.5rem 1.5rem 1.5rem 4.25rem; border-radius: 0; font-size: 1.02rem; color: var(--txt); background: #fff; border: 1px solid rgba(26,28,41,.1); transition: border-color .3s, transform .3s; }
+main.l828 .pains li::before { left: 1.25rem; top: 1.3rem; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #fff; background: rgba(214,69,65,.85); }
+main.l828 .pains li:hover { border-color: rgba(26,28,41,.25); transform: translateY(-3px); }
+
+/* Service cards: numbered, lime bar on hover */
+main.l828 .grid { counter-reset: lpcard; gap: 1.25rem; }
+main.l828 .card { position: relative; padding: 2rem 1.75rem; border-radius: 0; border: 1px solid rgba(26,28,41,.1); transition: transform .3s, box-shadow .3s, border-color .3s; }
+main.l828 .card::before { counter-increment: lpcard; content: "0" counter(lpcard); display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-bottom: 1.25rem; font: 700 14px/1 var(--font-display); color: var(--acc); background: var(--ink); }
+main.l828 .card::after { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 3px; background: var(--acc); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+main.l828 .card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -32px rgba(26,28,41,.5); border-color: rgba(163,203,55,.6); }
+main.l828 .card:hover::after { transform: none; }
+main.l828 .card h3, main.l828 .step h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
+
+/* Steps: square numbers joined by a lime line */
+main.l828 .steps { position: relative; gap: 1.25rem; }
+main.l828 .step { position: relative; padding: 2rem 1.75rem; border-radius: 0; background: #F7F8FA; border: 1px solid rgba(26,28,41,.06); }
+main.l828 .step::before { width: 48px; height: 48px; border-radius: 0; margin-bottom: 1.25rem; font-family: var(--font-display); font-weight: 700; color: var(--ink); background: var(--acc); box-shadow: 6px 6px 0 rgba(26,28,41,.12); }
+main.l828 .step:last-child { color: #fff; background: var(--ink); border-color: var(--ink); }
+main.l828 .step:last-child h3 { color: #fff; } main.l828 .step:last-child p { color: rgba(255,255,255,.75); }
+@media (min-width: 900px) { main.l828 .steps::before { content: ""; position: absolute; left: 2rem; right: 2rem; top: 3.5rem; height: 2px; background: linear-gradient(90deg, var(--acc), rgba(163,203,55,.2)); z-index: 0; } main.l828 .step { z-index: 1; } }
+
+/* Booking: dark band with the estampado; the calendar itself is untouched */
+main.l828 .book { position: relative; isolation: isolate; overflow: hidden; background: var(--ink); }
+main.l828 .book::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(26,28,41,.86), rgba(26,28,41,.95)), url("/wp-content/uploads/2026/05/EstampadoFooter828-scaled.png") center / cover no-repeat; }
+main.l828 .book h2::before { content: ""; display: block; width: 34px; height: 4px; margin-bottom: 1.25rem; background: var(--acc); }
+main.l828 .book .sub { color: rgba(255,255,255,.82); }
+main.l828 .book .sub a { color: var(--acc) !important; border-bottom: 1px solid currentColor; }
+main.l828 .book .frame { border-radius: 0; border: 1px solid rgba(163,203,55,.55); box-shadow: 14px 14px 0 rgba(163,203,55,.18), 0 40px 80px -40px rgba(0,0,0,.8); }
+
+/* FAQ: same look as the site's FAQ */
+main.l828 .faq .wrap { max-width: 60rem; }
+main.l828 .faq details { padding: 0; border-bottom: 1px solid rgba(26,28,41,.1); }
+main.l828 .faq details:first-of-type { border-top: 1px solid rgba(26,28,41,.1); }
+main.l828 .faq summary { position: relative; list-style: none; padding: 1.4rem 3.5rem 1.4rem 0; font-size: 1.15rem; transition: color .2s; }
+main.l828 .faq summary::-webkit-details-marker { display: none; }
+main.l828 .faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; width: 34px; height: 34px; margin-top: -17px; display: flex; align-items: center; justify-content: center; font: 400 20px/1 var(--font-display); color: var(--ink); border: 1px solid rgba(26,28,41,.18); transition: background .2s, border-color .2s, transform .3s; }
+main.l828 .faq details[open] summary::after { content: "–"; background: var(--acc); border-color: var(--acc); }
+main.l828 .faq summary:hover { color: var(--ink2); }
+main.l828 .faq details p { margin: 0 0 1.4rem; padding-right: 3.5rem; font-size: 15.5px; }
+
+/* Mobile sticky bar: square, brand colors (overrides its inline yellow) */
+main.l828 .sticky { gap: 8px; padding: 8px; background: var(--ink); border-top: 2px solid var(--acc); }
+main.l828 .sticky a { border-radius: 0 !important; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+main.l828 .sticky a[href="#agenda"] { background: var(--acc) !important; color: var(--ink) !important; }
+
+/* Scroll reveals (CSS scroll-driven; ignored by browsers without support) */
+@supports (animation-timeline: view()) {
+  main.l828 section.s h2, main.l828 .pains li, main.l828 .card, main.l828 .step, main.l828 .faq details, main.l828 .book .frame {
+    animation: lp-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%;
+  }
+}
+@keyframes lp-reveal { from { opacity: 0; transform: translateY(28px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  main.l828 *, main.l828 *::before, main.l828 *::after, main.l828 .hero::before { animation: none !important; }
+}
+
+/* Phones: the page's own call/book bar is fixed at the bottom, so lift the
+   site's floating EN/ES switch and chatbot above it instead of covering it. */
+@media (max-width: 700px) {
+  body:has(main.l828) #render-lang-switcher-here nav,
+  body:has(main.l828) #render-chatbot-here > div > .fixed,
+  body:has(main.l828) #render-chatbot-here .fixed.bottom-4 { bottom: 5.25rem !important; }
+  main.l828 { padding-bottom: 4.5rem; }
+}

@@ -48,29 +48,28 @@ $sections = [
 ];
 ?>
 
-<main id="primary">
+<main id="primary" class="v2 v2-legal">
 
   <!-- ═══════════════════════════════════════════════════════════════════════
        HERO — Midnight Logic, eyebrow + headline + last updated
        ════════════════════════════════════════════════════════════════════ -->
-  <section class="relative bg-[var(--color-midnight-logic)] text-white overflow-hidden">
-    <?php if ($hero_bg_url): ?>
-      <div class="absolute inset-0">
-        <img src="<?php echo esc_url($hero_bg_url); ?>" alt="" class="hero-bg w-full h-full object-cover opacity-25" />
-        <div class="absolute inset-0 bg-gradient-to-b from-[var(--color-midnight-logic)]/20 via-[var(--color-midnight-logic)]/10 to-[var(--color-midnight-logic)]"></div>
-      </div>
-    <?php else: ?>
-      <div class="absolute inset-0 circuit-overlay opacity-30" aria-hidden="true"></div>
-    <?php endif; ?>
+  <section class="hx-legalhero js-hx-hero relative bg-[var(--color-midnight-logic)] text-white overflow-hidden">
+    <div class="hx-pattern" style="background-image:url('/wp-content/uploads/2026/05/828Estampado2-scaled.png')" aria-hidden="true"></div>
+    <div class="hx-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hx-legalhero__shade" aria-hidden="true"></div>
+    <div class="hx-spot" aria-hidden="true"></div>
+    <canvas class="hx-net" aria-hidden="true"></canvas>
+    <span class="hx-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
-    <div class="relative w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
-      <p class="eyebrow eyebrow-lime mb-5" data-reveal><?php esc_html_e('Legal', 'eight28'); ?></p>
+    <div class="relative max-w-site mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <div class="lg:col-span-7">
+      <p class="hx-eyebrow hx-eyebrow--box eyebrow eyebrow-lime mb-6" data-reveal><i class="hx-pulse" aria-hidden="true"></i><?php esc_html_e('Legal', 'eight28'); ?></p>
 
       <h1 class="font-display font-bold text-[2.25rem] sm:text-[2.75rem] lg:text-[3.25rem] leading-[1.05] tracking-tight text-white mb-6" data-reveal>
         <?php esc_html_e('Terms & Conditions', 'eight28'); ?>
       </h1>
 
-      <div class="accent-rule w-16 h-px bg-[var(--color-growth-signal)] mb-6"></div>
+      <div class="hx-rule w-16 h-px bg-[var(--color-growth-signal)] mb-6" data-reveal="scale"></div>
 
       <p class="text-sm lg:text-base text-white/70 leading-relaxed max-w-2xl" data-reveal>
         <?php esc_html_e('These Terms & Conditions govern your use of the 828 Marketing Solutions website and services. Please read them carefully.', 'eight28'); ?>
@@ -82,9 +81,28 @@ $sections = [
         </p>
       <?php endif; ?>
 
-      <p class="mt-6 text-[12px] uppercase tracking-[0.12em] text-white/50 font-body">
+      <p class="hx-legalhero__updated mt-8" data-reveal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         <?php echo esc_html(sprintf(__('Last updated: %s', 'eight28'), $last_updated)); ?>
       </p>
+      </div>
+
+      <!-- The document itself, sealed by 828 (decorative) -->
+      <div class="lg:col-span-5 hidden md:block">
+        <div class="hx-legaldoc" data-inview aria-hidden="true">
+          <span class="hx-legaldoc__sheet hx-legaldoc__sheet--b"></span>
+          <span class="hx-legaldoc__sheet"></span>
+          <div class="hx-legaldoc__page">
+            <span class="hx-legaldoc__head"><b>828</b><em></em></span>
+            <span class="hx-legaldoc__title"><i></i><i></i></span>
+            <span class="hx-legaldoc__lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hx-legaldoc__sign"><svg viewBox="0 0 160 40" fill="none"><path pathLength="1" d="M4 30c12-18 22-24 26-16s-10 18-2 16 16-24 24-20-6 20 4 18 18-16 26-12 6 12 18 8 30-10 56-12"/></svg></span>
+            <span class="hx-legaldoc__scan"></span>
+          </div>
+          <span class="hx-legaldoc__seal"><span class="hx-legaldoc__ring"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"><path d="M12 3v18M5 21h14M4 8h16"/><path d="m4 8-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></span>
+          <span class="hx-legaldoc__chip hx-legaldoc__chip--a"><i></i>EN · ES</span>
+          <span class="hx-legaldoc__chip hx-legaldoc__chip--b"><i></i>828 Marketing Solutions, LLC</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -98,9 +116,9 @@ $sections = [
 
         <!-- TOC SIDEBAR — sticky on desktop -->
         <aside class="lg:col-span-3">
-          <div class="lg:sticky lg:top-24">
+          <div class="hx-legal-index lg:sticky lg:top-32">
             <p class="eyebrow eyebrow-blue mb-4"><?php esc_html_e('On this page', 'eight28'); ?></p>
-            <nav class="flex flex-col gap-2">
+            <nav class="hx-legal-toc flex flex-col" data-spy>
               <?php foreach ($sections as $s): ?>
                 <a href="#<?php echo esc_attr($s['id']); ?>" class="text-[13px] text-[var(--color-metric-steel)] hover:text-[var(--color-midnight-logic)] transition-colors duration-150 leading-snug">
                   <?php echo esc_html($s['title']); ?>
@@ -111,7 +129,7 @@ $sections = [
         </aside>
 
         <!-- ARTICLE -->
-        <article class="lg:col-span-9 max-w-3xl">
+        <article class="hx-legal lg:col-span-9 max-w-4xl">
 
           <!-- 1. Acceptance -->
           <section id="acceptance" class="scroll-mt-24 mb-12">
@@ -279,7 +297,8 @@ $sections = [
   <!-- ═══════════════════════════════════════════════════════════════════════
        FINAL CTA — Back to home / View Privacy
        ════════════════════════════════════════════════════════════════════ -->
-  <section class="bg-white py-16 lg:py-20 border-t border-[rgba(26,28,41,0.08)]">
+  <section class="hx-legal-rel relative isolate overflow-clip bg-white py-16 lg:py-20 border-t border-[rgba(26,28,41,0.08)]">
+    <span class="brand-mark hx-legal-rel__mark" aria-hidden="true"></span>
     <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 text-center">
       <p class="eyebrow eyebrow-blue mb-3"><?php esc_html_e('Related', 'eight28'); ?></p>
       <h2 class="font-display font-bold text-2xl lg:text-3xl text-[var(--color-midnight-logic)] mb-6">
@@ -296,6 +315,8 @@ $sections = [
       </div>
     </div>
   </section>
+
+  <?php get_template_part('template-parts/v2-motion'); ?>
 
 </main>
 

@@ -12,6 +12,8 @@ const ES = {
   "Home": "Inicio",
   "Case Studies": "Casos de éxito",
   "How We Work": "Cómo trabajamos",
+  // Approved short nav label (Daniel's note): keeps the Spanish nav on one line.
+  "Fractional CMO": "Director fraccional",
   "Industries": "Industrias",
   "About": "Nosotros",
   "Contact": "Contacto",
