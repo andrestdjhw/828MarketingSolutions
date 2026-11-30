@@ -105,6 +105,18 @@ function eight28_consent_head() {
 }
 add_action('wp_head', 'eight28_consent_head', 0);
 
+// ─── UpdraftPlus: never back up this theme's node_modules ───────────────────
+// Dev-only dependencies (~600 MB) — the site runs from /build and never needs
+// them. Lives in the theme so it applies on every install, whatever each
+// site's UpdraftPlus settings say. Scoped to this theme's folder only.
+// UpdraftPlus logs each skip as "Skip filtered directory: …".
+add_filter('updraftplus_exclude_directory', function ($exclude, $fullpath) {
+  if ($exclude) return $exclude;
+  $theme_dir = wp_normalize_path(get_template_directory());
+  $path      = wp_normalize_path($fullpath);
+  return basename($path) === 'node_modules' && strpos($path, $theme_dir . '/') === 0;
+}, 10, 2);
+
 // ─── Theme support ──────────────────────────────────────────────────────────
 function boilerplate_add_support() {
   add_theme_support('title-tag');

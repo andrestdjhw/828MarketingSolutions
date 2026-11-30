@@ -467,10 +467,15 @@ function ContactForm() {
     // If you need it again, re-add it temporarily and strip it before deploy.
 
     try {
-      // Nov 2026: HubSpot removed. Leads go to GoHighLevel via its external-tracking
-      // script (WPCode footer), which captures this form on submit. Do NOT re-add HubSpot.
-      ;(window.dataLayer = window.dataLayer || []).push({ event: "lead_form_success", form_name: "828_contact_form" })
-      const res = { ok: true, status: 200, json: async () => ({}) }
+      // HubSpot is the CRM of record (restored Nov 2026 at the owner's request,
+      // after a short period where the submit was stubbed out).
+      // GoHighLevel's external-tracking script (WPCode footer) still captures
+      // the same submit in the browser on its own, so leads also reach GHL.
+      const res = await fetch(HS_SUBMIT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
 
       if (!res.ok) {
         const errBody = await res.json().catch(() => null)
@@ -493,6 +498,9 @@ function ContactForm() {
       // Runs once per submission: handleSubmit bails while submitting, and
       // the success state below unmounts the form.
       trackMetaLead(form)
+
+      // GTM custom event — same rule: only once HubSpot accepted the lead.
+      ;(window.dataLayer = window.dataLayer || []).push({ event: "lead_form_success", form_name: "828_contact_form" })
 
       setStatus("success")
     } catch (err) {
